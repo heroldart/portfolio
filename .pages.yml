@@ -1,0 +1,33 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: works
+    label: Paintings
+    type: collection
+    path: src/content/works
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: language, label: Language, type: select, options: [en, cs], required: true }
+      - { name: year, label: Year, type: number }
+      - { name: category, label: Category, type: string }
+      - { name: technique, label: Technique, type: string }
+      - { name: dimensions, label: Dimensions, type: string }
+      - { name: image, label: Painting image, type: image, required: true }
+      - { name: featured, label: Featured on homepage, type: boolean }
+      - { name: description, label: Description, type: rich-text }
+  - name: exhibitions
+    label: Exhibitions
+    type: collection
+    path: src/content/exhibitions
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Exhibition title, type: string, required: true }
+      - { name: language, label: Language, type: select, options: [en, cs], required: true }
+      - { name: venue, label: Gallery / venue, type: string }
+      - { name: location, label: City / location, type: string }
+      - { name: startDate, label: Start date, type: date }
+      - { name: endDate, label: End date, type: date }
+      - { name: image, label: Exhibition image, type: image }
+      - { name: description, label: Description, type: rich-text }

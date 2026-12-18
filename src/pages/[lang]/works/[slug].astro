@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { labels, languages } from '../../../data/i18n';
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return languages.flatMap(lang => works.filter(w => w.data.language === lang).map(w => ({ params: { lang, slug: w.id }, props: { work: w } })));
+}
+const { work } = Astro.props;
+const lang = Astro.params.lang!;
+const t = labels[lang as keyof typeof labels];
+---
+<Base lang={lang} title={work.data.title}>
+  <section class="detail-layout"><div class="detail-image"><img src={work.data.image} alt={work.data.title} /></div><div class="detail-copy"><p class="eyebrow">ARTWORK / {work.data.year ?? ''}</p><h1>{work.data.title}</h1><dl>{work.data.category && <><dt>Category</dt><dd>{work.data.category}</dd></>}{work.data.technique && <><dt>{t.technique}</dt><dd>{work.data.technique}</dd></>}{work.data.dimensions && <><dt>Dimensions</dt><dd>{work.data.dimensions}</dd></>}</dl><a class="text-link" href={`/${lang}/works/`}>← {t.back}</a></div></section>
+</Base>

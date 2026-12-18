@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { labels, languages } from '../../data/i18n';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang!; const t = labels[lang as keyof typeof labels];
+---
+<Base lang={lang} title={t.about}><section class="page-intro"><p class="eyebrow">ABOUT / 03</p><h1>{t.about}</h1><p class="about-copy">{t.aboutText}</p></section></Base>

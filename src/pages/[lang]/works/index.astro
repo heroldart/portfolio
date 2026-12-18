@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { labels, languages } from '../../../data/i18n';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang!;
+const t = labels[lang as keyof typeof labels];
+const works = await getCollection('works', w => w.data.language === lang);
+const categories = [...new Set(works.map(w => w.data.category).filter(Boolean))].sort();
+---
+<Base lang={lang} title={t.works}>
+  <section class="page-intro"><p class="eyebrow">PORTFOLIO / 01</p><h1>{t.works}</h1><p>{t.subtitle}</p></section>
+  <section class="gallery-section">
+    <div class="filters"><label for="category">{t.filter}</label><select id="category"><option value="all">{t.all}</option>{categories.map(c => <option value={c}>{c}</option>)}</select></div>
+    <div class="art-grid" id="gallery">
+      {works.map(work => <a class="art-card" data-category={work.data.category ?? ''} href={`/${lang}/works/${work.id}/`}><img src={work.data.image} alt={work.data.title} loading="lazy" /><div class="art-meta"><strong>{work.data.title}</strong><span>{work.data.year ?? ''}</span></div><p class="art-submeta">{[work.data.category, work.data.technique].filter(Boolean).join(' · ')}</p></a>)}
+    </div>
+    {works.length === 0 && <p class="muted">{t.empty} Add artworks in Pages CMS.</p>}
+  </section>
+</Base>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#category');
+  const cards = [...document.querySelectorAll<HTMLElement>('#gallery .art-card')];
+  select?.addEventListener('change', () => cards.forEach(card => { card.hidden = select.value !== 'all' && card.dataset.category !== select.value; }));
+</script>

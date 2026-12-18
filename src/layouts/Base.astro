@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { labels, isLanguage } from '../data/i18n';
+const { lang = 'en', title = 'Artist Name' } = Astro.props;
+const locale = isLanguage(lang) ? lang : 'en';
+const t = labels[locale];
+const path = Astro.url.pathname;
+const other = locale === 'en' ? 'cs' : 'en';
+const otherPath = path.replace(`/${locale}/`, `/${other}/`);
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Artist portfolio — paintings and exhibitions." />
+    <title>{title} — Artist Name</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href={`/${locale}/`}>ARTIST NAME<span>PAINTER</span></a>
+      <nav aria-label="Main navigation">
+        <a href={`/${locale}/works/`}>{t.works}</a>
+        <a href={`/${locale}/exhibitions/`}>{t.exhibitions}</a>
+        <a href={`/${locale}/about/`}>{t.about}</a>
+        <a href={`/${locale}/contact/`}>{t.contact}</a>
+      </nav>
+      <a class="language" href={otherPath} aria-label={`Switch language to ${other.toUpperCase()}`}>{other.toUpperCase()}</a>
+    </header>
+    <main><slot /></main>
+    <footer><span>© {new Date().getFullYear()} Artist Name</span><span>All works © the artist</span></footer>
+  </body>
+</html>
