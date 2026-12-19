@@ -29,8 +29,7 @@ const url = (page: string) => `${base}/${locale}/${page}`;
         <a href={url('about/')}>{t.about}</a>
         <a href={url('contact/')}>{t.contact}</a>
       </nav>
-      <a class="language" href={`${base}${otherPath}`} aria-label={`Switch language to ${other.toUpperCase()}`}>{other.toUpperCase()}</a>
-    </header>
+      <a class="language" href={otherPath} aria-label={`Switch language to ${other.toUpperCase()}`}>{other.toUpperCase()}</a>    </header>
     <main><slot /></main>
     <footer><span>© {new Date().getFullYear()} Artist Name</span><span>All works © the artist</span></footer>
   </body>
