@@ -6,20 +6,22 @@ export function getStaticPaths() { return languages.map(lang => ({ params: { lan
 const lang = Astro.params.lang!;
 const t = labels[isLanguage(lang) ? lang : 'en'];
 const works = (await getCollection('works', w => w.data.language === lang && w.data.featured)).slice(0, 3);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 ---
 <Base lang={lang} title="Home">
   <section class="hero">
     <p class="eyebrow">ARTIST PORTFOLIO</p>
     <h1>Painting the<br /><em>human experience.</em></h1>
     <p class="hero-copy">A selection of figurative paintings, studies and exhibitions.</p>
-    <a class="text-link" href={`/${lang}/works/`}>{t.view} <span>↗</span></a>
+    <a class="text-link" href={url(`${lang}/works/`)}>{t.view} <span>↗</span></a>
   </section>
   <section class="section-block">
     <div class="section-heading"><p class="eyebrow">01 / PORTFOLIO</p><h2>{t.intro}</h2></div>
     <div class="art-grid">
-      {works.map(work => <a class="art-card" href={`/${lang}/works/${work.id}/`}><img src={work.data.image} alt={work.data.title} /><div class="art-meta"><strong>{work.data.title}</strong><span>{work.data.year ?? ''}</span></div></a>)}
+      {works.map(work => <a class="art-card" href={url(`${lang}/works/${work.id}/`)}><img src={work.data.image} alt={work.data.title} /><div class="art-meta"><strong>{work.data.title}</strong><span>{work.data.year ?? ''}</span></div></a>)}
     </div>
     {works.length === 0 && <p class="muted">Add featured paintings in Pages CMS to show them here.</p>}
-    <a class="text-link" href={`/${lang}/works/`}>{t.all} <span>↗</span></a>
+    <a class="text-link" href={url(`${lang}/works/`)}>{t.all} <span>↗</span></a>
   </section>
 </Base>
