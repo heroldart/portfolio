@@ -57,7 +57,19 @@ const pageDescription = description ?? (
     <header class="site-header">
       <a class="wordmark" href={url('')}>ARTIST NAME<span>PAINTER</span></a>
 
-      <nav aria-label="Main navigation">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-navigation" aria-label="Main navigation">
         <a href={url('works/')}>{t.works}</a>
         <a href={url('exhibitions/')}>{t.exhibitions}</a>
         <a href={url('curatorial-projects/')}>{curatorialLabel}</a>
@@ -77,5 +89,29 @@ const pageDescription = description ?? (
       <span>All works © the artist</span>
       <a href={url('privacy/')}>{locale === 'cs' ? 'Ochrana osobních údajů' : 'Privacy Policy'}</a>
     </footer>
+  
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#main-navigation');
+
+    if (menuButton && navigation) {
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+        navigation.classList.toggle('is-open', !isOpen);
+      });
+
+      navigation.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.setAttribute('aria-label', 'Open menu');
+          navigation.classList.remove('is-open');
+        }
+      });
+    }
+  </script>
+
   </body>
 </html>
