@@ -8,10 +8,22 @@ const works = defineCollection({
     language: z.enum(['en', 'cs']),
     year: z.number().optional(),
     category: z.string().optional(),
+    themes: z.array(z.string()).default([]),
     technique: z.string().optional(),
     dimensions: z.string().optional(),
     image: z.string(),
     featured: z.boolean().default(false),
+  })
+});
+
+const themes = defineCollection({
+  loader: glob({ base: './src/content/themes', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    language: z.enum(['en', 'cs']),
+    description: z.string().optional(),
+    image: z.string().optional(),
+    order: z.number().default(0),
   })
 });
 
@@ -45,6 +57,7 @@ const curatorialProjects = defineCollection({
 
 export const collections = {
   works,
+  themes,
   exhibitions,
   curatorialProjects
 };

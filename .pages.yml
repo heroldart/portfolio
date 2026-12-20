@@ -1,4 +1,3 @@
-
 media:
   input: public/uploads
   output: /uploads
@@ -19,7 +18,7 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [title, language, year, category, featured]
+      fields: [title, language, year, category, themes, featured]
       sort: [year, title]
       default:
         sort: year
@@ -43,8 +42,17 @@ content:
         label: Year
         type: number
       - name: category
-        label: Category
+        label: Practical subject
         type: string
+      - name: themes
+        label: Conceptual themes
+        type: reference
+        options:
+          collection: themes
+          multiple: true
+          value: "{fields.slug}"
+          label: "{primary}"
+          search: "title,fields.slug"
       - name: technique
         label: Technique
         type: string
@@ -61,6 +69,59 @@ content:
         default: false
       - name: body
         label: Description
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
+
+  - name: themes
+    label: Themes
+    type: collection
+    path: src/content/themes
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, language, slug, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Theme title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: slug
+        label: Shared theme identifier
+        type: string
+        required: true
+        description: Use the same identifier for both language versions, e.g. memory.
+      - name: description
+        label: Short introduction
+        type: text
+      - name: image
+        label: Cover image
+        type: image
+      - name: order
+        label: Display order
+        type: number
+        default: 0
+      - name: body
+        label: Longer introduction
         type: rich-text
     i18n:
       scheme: files

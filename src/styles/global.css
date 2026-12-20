@@ -443,4 +443,62 @@ footer {
 
 .detail-info a:hover {
   color: var(--accent);
+}/* Minimal gallery category filters */
+
+.gallery-filters {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0 0 38px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-button {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  color: var(--ink);
+}
+
+.filter-button.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.art-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .gallery-filters {
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .filter-button {
+    font-size: 13px;
+  }
 }
