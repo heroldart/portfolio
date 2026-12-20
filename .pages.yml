@@ -122,3 +122,62 @@ content:
         position: prefix
         separator: "-"
         default: explicit
+
+  - name: curatorial-projects
+    label: Curatorial Projects
+    type: collection
+    path: src/content/curatorial-projects
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, language, venue, location, startDate, endDate]
+      sort: [startDate, title]
+      default:
+        sort: startDate
+        order: desc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: venue
+        label: Gallery or venue
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: startDate
+        label: Start date
+        type: date
+      - name: endDate
+        label: End date
+        type: date
+      - name: image
+        label: Main project image
+        type: image
+      - name: artists
+        label: Participating artists
+        type: string
+      - name: website
+        label: Exhibition or institution website
+        type: string
+      - name: body
+        label: Curatorial concept and description
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
