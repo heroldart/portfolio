@@ -9,7 +9,7 @@ const t = labels[locale];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname;
 const other = locale === 'en' ? 'cs' : 'en';
-const otherPath = path.replace(`/${locale}/`, `/${other}/`);
+const otherPath = Astro.props.otherPath ?? path.replace(`/${locale}/`, `/${other}/`);
 const url = (page: string) => `${base}/${locale}/${page}`;
 ---
 <!doctype html>

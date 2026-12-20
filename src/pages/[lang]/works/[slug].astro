@@ -12,8 +12,16 @@ export async function getStaticPaths() {
 }
 const { work } = Astro.props;
 const lang = Astro.params.lang!;
+const other = lang === 'en' ? 'cs' : 'en';
+const otherWork = (await getCollection('works')).find(
+  w => w.data.language === other &&
+       w.id.replace(/^(en|cs)-/, '') === work.id.replace(/^(en|cs)-/, '')
+);
+const otherPath = otherWork
+  ? url(`${other}/works/${otherWork.id}/`)
+  : url(`${other}/works/`);
 const t = labels[lang as keyof typeof labels];
 ---
-<Base lang={lang} title={work.data.title}>
+<Base lang={lang} title={work.data.title} otherPath={otherPath}>
   <section class="detail-layout"><div class="detail-image"><img src={imageUrl(work.data.image)} alt={work.data.title} /></div><div class="detail-copy"><p class="eyebrow">ARTWORK / {work.data.year ?? ''}</p><h1>{work.data.title}</h1><dl>{work.data.category && <><dt>Category</dt><dd>{work.data.category}</dd></>}{work.data.technique && <><dt>{t.technique}</dt><dd>{work.data.technique}</dd></>}{work.data.dimensions && <><dt>Dimensions</dt><dd>{work.data.dimensions}</dd></>}</dl><a class="text-link" href={url(`${lang}/works/`)}>← {t.back}</a></div></section>
 </Base>
