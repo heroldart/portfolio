@@ -59,7 +59,7 @@ content:
     label: Exhibitions
     type: collection
     path: src/content/exhibitions
-    filename: "{primary}.md"
+    filename: "{language}-{primary}.md"
     view:
       primary: title
       fields: [title, language, venue, location, startDate, endDate]
