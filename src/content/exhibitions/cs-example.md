@@ -5,6 +5,6 @@ venue: Ukázková galerie
 location: Město, země
 startDate: 2025-05-01
 endDate: 2025-06-01
-image: /uploads/replace-with-exhibition-image.jpg
+image: /uploads/VanGogh-starry_night_ballance.jpg
 ---
 Nahraďte tento text informacemi o výstavě.
