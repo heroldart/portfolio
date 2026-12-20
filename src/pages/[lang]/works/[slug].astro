@@ -1,3 +1,4 @@
+
 ---
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
@@ -38,7 +39,6 @@ const otherPath = otherWork
   : url(`${other}/works/`);
 
 const t = labels[lang as keyof typeof labels];
-
 const allThemes = await getCollection('themes');
 
 const workThemes = allThemes.filter(
@@ -51,10 +51,16 @@ const workThemes = allThemes.filter(
 <Base lang={lang} title={work.data.title} otherPath={otherPath}>
   <section class="detail-layout">
     <div class="detail-image">
-      <img
-        src={imageUrl(work.data.image)}
-        alt={work.data.title}
-      />
+      <button
+        class="detail-lightbox-trigger"
+        id="detail-lightbox-trigger"
+        aria-label={lang === 'cs' ? 'Zvětšit obraz' : 'Enlarge artwork'}
+      >
+        <img
+          src={imageUrl(work.data.image)}
+          alt={work.data.title}
+        />
+      </button>
     </div>
 
     <div class="detail-copy">
@@ -106,4 +112,47 @@ const workThemes = allThemes.filter(
       </a>
     </div>
   </section>
+
+  <dialog
+    class="lightbox"
+    id="detail-lightbox"
+    aria-label={lang === 'cs' ? 'Zvětšený obraz' : 'Enlarged artwork'}
+  >
+    <button class="lightbox-close" id="detail-lightbox-close" aria-label={lang === 'cs' ? 'Zavřít' : 'Close'}>×</button>
+
+    <div class="lightbox-content">
+      <img
+        src={imageUrl(work.data.image)}
+        alt={work.data.title}
+      />
+
+      <div class="lightbox-caption">
+        <div>
+          <h2>{work.data.title}</h2>
+          <p>{work.data.year ?? ''}</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </Base>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#detail-lightbox-trigger');
+  const dialog = document.querySelector<HTMLDialogElement>('#detail-lightbox');
+  const closeButton = document.querySelector<HTMLButtonElement>('#detail-lightbox-close');
+
+  trigger?.addEventListener('click', () => {
+    dialog?.showModal();
+    closeButton?.focus();
+  });
+
+  closeButton?.addEventListener('click', () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener('click', event => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>
