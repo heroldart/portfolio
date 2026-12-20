@@ -253,6 +253,32 @@ const lightboxWorks = collectionWorks.map(item => ({
 
   let currentIndex = Number(dialog?.dataset.currentIndex ?? 0);
 
+  // Mobile swipe navigation
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  dialog?.addEventListener('touchstart', event => {
+    const touch = event.changedTouches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+  }, { passive: true });
+
+  dialog?.addEventListener('touchend', event => {
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartX;
+    const deltaY = touch.clientY - touchStartY;
+
+    // Ignore vertical gestures and short movements
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+    if (deltaX < 0) {
+      showArtwork(currentIndex + 1);
+    } else {
+      showArtwork(currentIndex - 1);
+    }
+  }, { passive: true });
+
+
   function showArtwork(index: number) {
     if (!artworks.length || index < 0 || index >= artworks.length) return;
 

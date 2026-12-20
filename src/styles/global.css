@@ -1130,3 +1130,21 @@ footer a[href*="/privacy/"]:hover {
     margin-top: 30px;
   }
 }
+
+
+/* Minimal lightbox close button */
+#detail-lightbox-close {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
+  padding: 8px;
+}
+
+#detail-lightbox-close:hover,
+#detail-lightbox-close:focus,
+#detail-lightbox-close:active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
