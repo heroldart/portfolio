@@ -8,7 +8,7 @@ content:
     label: Paintings
     type: collection
     path: src/content/works
-    filename: "{primary}.md"
+    filename: "{language}-{primary}.md"
     view:
       primary: title
       fields: [title, language, year, category, featured]
