@@ -604,4 +604,34 @@ footer {
   .back-link {
     margin: 35px 5vw 50px;
   }
+}/* Artwork thematic links */
+
+.artwork-themes {
+  margin: 30px 0 35px;
+}
+
+.artwork-themes > .eyebrow {
+  margin-bottom: 12px;
+}
+
+.artwork-theme-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.artwork-theme-links a {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+  transition: border-color .25s ease, color .25s ease;
+}
+
+.artwork-theme-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
