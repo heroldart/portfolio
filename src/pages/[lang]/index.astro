@@ -32,6 +32,25 @@ const projects = await getCollection(
 );
 
 function selectFeaturedItems(items: any[]) {
+  // Manually promoted entries always take priority.
+  const promoted = items
+    .filter(item => item.data.promote === true)
+    .sort((a, b) => {
+      const dateA = a.data.startDate ?? a.data.endDate;
+      const dateB = b.data.startDate ?? b.data.endDate;
+
+      if (!dateA && !dateB) return 0;
+      if (!dateA) return 1;
+      if (!dateB) return -1;
+
+      return dateA.getTime() - dateB.getTime();
+    });
+
+  if (promoted.length > 0) {
+    return promoted.slice(0, 3);
+  }
+
+  // Otherwise, use automatic date-based selection.
   const dated = items.filter(
     item => item.data.startDate || item.data.endDate
   );

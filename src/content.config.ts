@@ -38,6 +38,7 @@ const exhibitions = defineCollection({
     startDate: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
     image: z.string().optional(),
+    promote: z.boolean().default(false),
   })
 });
 
@@ -53,6 +54,7 @@ const curatorialProjects = defineCollection({
     image: z.string().optional(),
     artists: z.string().optional(),
     website: z.string().optional(),
+    promote: z.boolean().default(false),
   })
 });
 

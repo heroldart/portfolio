@@ -173,6 +173,11 @@ content:
       - name: image
         label: Exhibition image
         type: image
+      - name: promote
+        label: Promote on homepage
+        type: boolean
+        default: false
+        description: Keep this exhibition on the homepage regardless of its dates.
       - name: body
         label: Description
         type: rich-text
@@ -226,6 +231,11 @@ content:
       - name: image
         label: Main project image
         type: image
+      - name: promote
+        label: Promote on homepage
+        type: boolean
+        default: false
+        description: Keep this project on the homepage regardless of its dates.
       - name: artists
         label: Participating artists
         type: string
