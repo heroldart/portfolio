@@ -1,0 +1,102 @@
+
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { labels, languages } from '../../../data/i18n';
+
+export async function getStaticPaths() {
+  const allExhibitions = await getCollection('exhibitions');
+
+  return languages.flatMap(lang =>
+    allExhibitions
+      .filter(ex => ex.data.language === lang)
+      .map(ex => ({
+        params: {
+          lang,
+          slug: ex.id.replace(/^(en|cs)-/, '')
+        },
+        props: { exhibition: ex }
+      }))
+  );
+}
+
+const { exhibition } = Astro.props;
+const lang = Astro.params.lang!;
+const other = lang === 'en' ? 'cs' : 'en';
+const t = labels[lang as keyof typeof labels];
+
+const allExhibitions = await getCollection('exhibitions');
+
+const otherExhibition = allExhibitions.find(
+  ex =>
+    ex.data.language === other &&
+    ex.id.replace(/^(en|cs)-/, '') ===
+      exhibition.id.replace(/^(en|cs)-/, '')
+);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+const imageUrl = (path: string) =>
+  `${base}${path.startsWith('/') ? path : `/${path}`}`;
+
+const otherPath = otherExhibition
+  ? url(`${other}/exhibitions/${otherExhibition.id.replace(/^(en|cs)-/, '')}/`)
+  : url(`${other}/exhibitions/`);
+
+const { Content } = await render(exhibition);
+---
+
+<Base
+  lang={lang}
+  title={exhibition.data.title}
+  otherPath={otherPath}
+>
+  <section class="page-intro">
+    <p class="eyebrow">ARCHIVE / 02</p>
+    <h1>{exhibition.data.title}</h1>
+    <p>
+      {[exhibition.data.venue, exhibition.data.location]
+        .filter(Boolean)
+        .join(' · ')}
+    </p>
+  </section>
+
+  <section class="detail-layout">
+    <div class="detail-image">
+      {exhibition.data.image && (
+        <img
+          src={imageUrl(exhibition.data.image)}
+          alt={exhibition.data.title}
+        />
+      )}
+    </div>
+
+    <div class="detail-info">
+      <p class="eyebrow">
+        {exhibition.data.startDate?.getFullYear() ?? ''}
+      </p>
+
+      <h2>{exhibition.data.title}</h2>
+
+      {exhibition.data.venue && <p>{exhibition.data.venue}</p>}
+      {exhibition.data.location && <p>{exhibition.data.location}</p>}
+
+      {(exhibition.data.startDate || exhibition.data.endDate) && (
+        <p class="muted">
+          {exhibition.data.startDate?.toLocaleDateString(lang)}
+          {exhibition.data.endDate && (
+            <> – {exhibition.data.endDate.toLocaleDateString(lang)}</>
+          )}
+        </p>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <p>
+        <a href={url(`${lang}/exhibitions/`)}>← {t.exhibitions}</a>
+      </p>
+    </div>
+  </section>
+</Base>
