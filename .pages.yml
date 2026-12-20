@@ -3,6 +3,14 @@ media:
   input: public/uploads
   output: /uploads
 
+i18n:
+  default: en
+  locales:
+    - code: en
+      label: English
+    - code: cs
+      label: Czech
+
 content:
   - name: works
     label: Paintings
@@ -54,6 +62,13 @@ content:
       - name: body
         label: Description
         type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        separator: "-"
+        default: explicit
 
   - name: exhibitions
     label: Exhibitions
@@ -100,3 +115,10 @@ content:
       - name: body
         label: Description
         type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        separator: "-"
+        default: explicit
