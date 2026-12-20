@@ -6,8 +6,10 @@ export function getStaticPaths() { return languages.map(lang => ({ params: { lan
 const lang = Astro.params.lang!;
 const t = labels[lang as keyof typeof labels];
 const exhibitions = await getCollection('exhibitions', e => e.data.language === lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const imageUrl = (path: string) => `${base}${path.startsWith('/') ? path : `/${path}`}`;
 ---
 <Base lang={lang} title={t.exhibitions}>
   <section class="page-intro"><p class="eyebrow">ARCHIVE / 02</p><h1>{t.exhibitions}</h1><p>{t.upcoming}</p></section>
-  <section class="exhibition-list">{exhibitions.map(ex => <article class="exhibition-row">{ex.data.image && <img src={ex.data.image} alt={ex.data.title} loading="lazy" />}<div><p class="eyebrow">{ex.data.startDate?.getFullYear() ?? ''}</p><h2>{ex.data.title}</h2><p>{[ex.data.venue, ex.data.location].filter(Boolean).join(' · ')}</p><p class="muted">{ex.body}</p></div></article>)}{exhibitions.length === 0 && <p class="muted">Add exhibitions in Pages CMS.</p>}</section>
+  <section class="exhibition-list">{exhibitions.map(ex => <article class="exhibition-row">{ex.data.image && <img src={imageUrl(ex.data.image)} alt={ex.data.title} loading="lazy" />}<div><p class="eyebrow">{ex.data.startDate?.getFullYear() ?? ''}</p><h2>{ex.data.title}</h2><p>{[ex.data.venue, ex.data.location].filter(Boolean).join(' · ')}</p><p class="muted">{ex.body}</p></div></article>)}{exhibitions.length === 0 && <p class="muted">Add exhibitions in Pages CMS.</p>}</section>
 </Base>
