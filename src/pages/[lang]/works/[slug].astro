@@ -46,6 +46,41 @@ const workThemes = allThemes.filter(
     theme.data.language === lang &&
     work.data.themes.includes(theme.data.themeKey)
 );
+
+// Navigate within the first assigned thematic collection.
+const primaryThemeKey = work.data.themes[0];
+
+const collectionWorks = primaryThemeKey
+  ? allWorks
+      .filter(
+        item =>
+          item.data.language === lang &&
+          item.data.themes.includes(primaryThemeKey)
+      )
+      .sort((a, b) => {
+        const yearA = a.data.year ?? 0;
+        const yearB = b.data.year ?? 0;
+        return yearA - yearB || a.data.title.localeCompare(b.data.title);
+      })
+  : [];
+
+const currentIndex = collectionWorks.findIndex(
+  item => item.id === work.id
+);
+
+const previousWork =
+  currentIndex > 0 ? collectionWorks[currentIndex - 1] : undefined;
+
+const nextWork =
+  currentIndex >= 0 && currentIndex < collectionWorks.length - 1
+    ? collectionWorks[currentIndex + 1]
+    : undefined;
+
+const primaryTheme = allThemes.find(
+  theme =>
+    theme.data.language === lang &&
+    theme.data.themeKey === primaryThemeKey
+);
 ---
 
 <Base lang={lang} title={work.data.title} otherPath={otherPath}>
@@ -112,6 +147,41 @@ const workThemes = allThemes.filter(
       </a>
     </div>
   </section>
+
+  {collectionWorks.length > 1 && (
+    <nav class="artwork-navigation" aria-label={lang === 'cs' ? 'Navigace mezi díly' : 'Artwork navigation'}>
+      <p class="eyebrow">
+        {lang === 'cs' ? 'DALŠÍ DÍLA V KOLEKCI' : 'MORE FROM THIS COLLECTION'}
+        {primaryTheme && ` / ${primaryTheme.data.title}`}
+      </p>
+
+      <div class="artwork-navigation-links">
+        <div class="artwork-navigation-item previous">
+          {previousWork && (
+            <a href={url(`${lang}/works/${previousWork.id}/`)}>
+              <span class="navigation-direction">
+                ← {lang === 'cs' ? 'PŘEDCHOZÍ' : 'PREVIOUS'}
+              </span>
+              <strong>{previousWork.data.title}</strong>
+              <span>{previousWork.data.year ?? ''}</span>
+            </a>
+          )}
+        </div>
+
+        <div class="artwork-navigation-item next">
+          {nextWork && (
+            <a href={url(`${lang}/works/${nextWork.id}/`)}>
+              <span class="navigation-direction">
+                {lang === 'cs' ? 'DALŠÍ' : 'NEXT'} →
+              </span>
+              <strong>{nextWork.data.title}</strong>
+              <span>{nextWork.data.year ?? ''}</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </nav>
+  )}
 
   <dialog
     class="lightbox"
