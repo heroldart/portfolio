@@ -1,0 +1,137 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { labels } from '../../../../data/i18n';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+const imageUrl = (path: string) =>
+  `${base}${path.startsWith('/') ? path : `/${path}`}`;
+
+export async function getStaticPaths() {
+  const themes = await getCollection('themes');
+
+  return themes.map(theme => ({
+    params: {
+      lang: theme.data.language,
+      slug: theme.data.themeKey
+    },
+    props: { theme }
+  }));
+}
+
+const { theme } = Astro.props;
+const lang = Astro.params.lang!;
+const t = labels[lang as keyof typeof labels];
+
+const allThemes = await getCollection('themes');
+const other = lang === 'en' ? 'cs' : 'en';
+
+const otherTheme = allThemes.find(
+  item =>
+    item.data.language === other &&
+    item.data.themeKey === theme.data.themeKey
+);
+
+const otherPath = otherTheme
+  ? url(`${other}/works/themes/${otherTheme.data.themeKey}/`)
+  : url(`${other}/works/`);
+
+const allWorks = await getCollection(
+  'works',
+  work => work.data.language === lang
+);
+
+const works = allWorks.filter(
+  work => work.data.themes.includes(theme.data.themeKey)
+);
+
+const categories = [...new Set(
+  works.map(work => work.data.category).filter(Boolean)
+)].sort();
+---
+
+<Base lang={lang} title={theme.data.title} otherPath={otherPath}>
+  <section class="page-intro">
+    <p class="eyebrow">WORKS / COLLECTION</p>
+    <h1>{theme.data.title}</h1>
+    {theme.data.description && <p>{theme.data.description}</p>}
+  </section>
+
+  <section class="gallery-section">
+    {categories.length > 0 && (
+      <nav class="gallery-filters" aria-label="Filter by subject">
+        <button class="filter-button active" data-filter="all" aria-pressed="true">
+          {lang === 'cs' ? 'Vše' : 'All'}
+        </button>
+        {categories.map(category => (
+          <button
+            class="filter-button"
+            data-filter={category}
+            aria-pressed="false"
+          >
+            {category}
+          </button>
+        ))}
+      </nav>
+    )}
+
+    <div class="art-grid" id="gallery">
+      {works.map(work => (
+        <a
+          class="art-card"
+          data-category={work.data.category ?? ''}
+          href={url(`${lang}/works/${work.id}/`)}
+        >
+          <img
+            src={imageUrl(work.data.image)}
+            alt={work.data.title}
+            loading="lazy"
+          />
+          <div class="art-meta">
+            <strong>{work.data.title}</strong>
+            <span>{work.data.year ?? ''}</span>
+          </div>
+          <p class="art-submeta">
+            {[work.data.category, work.data.technique].filter(Boolean).join(' · ')}
+          </p>
+        </a>
+      ))}
+    </div>
+
+    {works.length === 0 && (
+      <p class="muted">
+        {lang === 'cs'
+          ? 'Do této tematické kolekce zatím nebyla přidána žádná díla.'
+          : 'No artworks have been added to this collection yet.'}
+      </p>
+    )}
+  </section>
+
+  <p class="back-link">
+    <a href={url(`${lang}/works/`)}>
+      ← {lang === 'cs' ? 'Všechny kolekce' : 'All collections'}
+    </a>
+  </p>
+</Base>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter-button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#gallery .art-card')];
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filter ?? 'all';
+
+      buttons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+
+      cards.forEach(card => {
+        card.hidden = selected !== 'all' && card.dataset.category !== selected;
+      });
+    });
+  });
+</script>

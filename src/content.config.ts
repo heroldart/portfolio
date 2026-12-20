@@ -21,6 +21,7 @@ const themes = defineCollection({
   schema: z.object({
     title: z.string(),
     language: z.enum(['en', 'cs']),
+    themeKey: z.string(),
     description: z.string().optional(),
     image: z.string().optional(),
     order: z.number().default(0),
