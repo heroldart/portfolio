@@ -410,3 +410,28 @@ footer {
     gap: 22px 10px;
   }
 }
+/* Exhibition links */
+.exhibition-row a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.exhibition-row h2 a {
+  font-family: 'Playfair Display', serif;
+  font-size: inherit;
+  font-weight: inherit;
+  transition: color .25s ease;
+}
+
+.exhibition-row a:hover {
+  color: var(--accent);
+}
+
+.exhibition-row img {
+  display: block;
+  transition: opacity .25s ease;
+}
+
+.exhibition-row a:hover img {
+  opacity: .85;
+}
