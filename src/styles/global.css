@@ -434,4 +434,13 @@ footer {
 
 .exhibition-row a:hover img {
   opacity: .85;
+}/* Exhibition detail page back link */
+.detail-info a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.detail-info a:hover {
+  color: var(--accent);
 }
