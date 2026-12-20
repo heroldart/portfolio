@@ -50,9 +50,9 @@ content:
         options:
           collection: themes
           multiple: true
-          value: "{fields.slug}"
+          value: "{fields.themeKey}"
           label: "{primary}"
-          search: "title,fields.slug"
+          search: "title,fields.themeKey"
       - name: technique
         label: Technique
         type: string
@@ -85,7 +85,7 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [title, language, slug, order]
+      fields: [title, language, themeKey, order]
       sort: [order, title]
       default:
         sort: order
@@ -105,7 +105,7 @@ content:
               label: English
             - name: cs
               label: Czech
-      - name: slug
+      - name: themeKey
         label: Shared theme identifier
         type: string
         required: true
