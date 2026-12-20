@@ -25,6 +25,10 @@ const { work } = Astro.props;
 const lang = Astro.params.lang!;
 const other = lang === 'en' ? 'cs' : 'en';
 
+const artworkDescription = lang === 'cs'
+  ? `${work.data.title}${work.data.year ? ` (${work.data.year})` : ''}. ${work.data.technique ? `Technika: ${work.data.technique}.` : ''} ${work.data.dimensions ? `Rozměry: ${work.data.dimensions}.` : ''} Dílo z portfolia výtvarného umělce.`
+  : `${work.data.title}${work.data.year ? ` (${work.data.year})` : ''}. ${work.data.technique ? `${work.data.technique}.` : ''} ${work.data.dimensions ? `${work.data.dimensions}.` : ''} Explore this artwork in the artist's portfolio.`;
+
 const allWorks = await getCollection('works');
 
 const otherWork = allWorks.find(
@@ -87,7 +91,12 @@ const lightboxWorks = collectionWorks.map(item => ({
 }));
 ---
 
-<Base lang={lang} title={work.data.title} otherPath={otherPath}>
+<Base
+  lang={lang}
+  title={work.data.title}
+  description={artworkDescription}
+  otherPath={otherPath}
+>
   <section class="detail-layout">
     <div class="detail-image">
       <button

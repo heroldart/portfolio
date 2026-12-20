@@ -1,24 +1,57 @@
+
 ---
 import '../styles/global.css';
 import { labels, isLanguage } from '../data/i18n';
 
-const { lang = 'en', title = 'Artist Name' } = Astro.props;
+const {
+  lang = 'en',
+  title = 'Artist Name',
+  description,
+  otherPath
+} = Astro.props;
+
 const locale = isLanguage(lang) ? lang : 'en';
 const t = labels[locale];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname;
 const other = locale === 'en' ? 'cs' : 'en';
-const otherPath = Astro.props.otherPath ?? path.replace(`/${locale}/`, `/${other}/`);
+const translatedPath = otherPath ?? path.replace(`/${locale}/`, `/${other}/`);
 const url = (page: string) => `${base}/${locale}/${page}`;
 const curatorialLabel = locale === 'cs' ? 'Kurátorské projekty' : 'Curatorial Projects';
+
+const siteUrl = 'https://heroldart.github.io';
+const canonicalUrl = `${siteUrl}${path}`;
+const pageTitle = `${title} — Artist Name`;
+const pageDescription = description ?? (
+  locale === 'cs'
+    ? 'Portfolio výtvarného umělce — figurativní malba, výstavy a kurátorské projekty.'
+    : 'Artist portfolio featuring figurative paintings, exhibitions and curatorial projects.'
+);
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Artist portfolio — paintings and exhibitions." />
-    <title>{title} — Artist Name</title>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={locale === 'en' ? canonicalUrl : `${siteUrl}${translatedPath}`} />
+    <link rel="alternate" hreflang="cs" href={locale === 'cs' ? canonicalUrl : `${siteUrl}${translatedPath}`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/portfolio/en/`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Artist Name" />
+    <meta property="og:locale" content={locale === 'cs' ? 'cs_CZ' : 'en_US'} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
   </head>
   <body>
     <header class="site-header">
@@ -32,7 +65,7 @@ const curatorialLabel = locale === 'cs' ? 'Kurátorské projekty' : 'Curatorial 
         <a href={url('contact/')}>{t.contact}</a>
       </nav>
 
-      <a class="language" href={otherPath} aria-label={`Switch language to ${other.toUpperCase()}`}>
+      <a class="language" href={translatedPath} aria-label={`Switch language to ${other.toUpperCase()}`}>
         {other.toUpperCase()}
       </a>
     </header>
