@@ -1,0 +1,124 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { languages } from '../../../data/i18n';
+
+export async function getStaticPaths() {
+  const allProjects = await getCollection('curatorialProjects');
+
+  return languages.flatMap(lang =>
+    allProjects
+      .filter(project => project.data.language === lang)
+      .map(project => ({
+        params: {
+          lang,
+          slug: project.id.replace(/^(en|cs)-/, '')
+        },
+        props: { project }
+      }))
+  );
+}
+
+const { project } = Astro.props;
+const lang = Astro.params.lang!;
+const isCzech = lang === 'cs';
+const other = lang === 'en' ? 'cs' : 'en';
+
+const allProjects = await getCollection('curatorialProjects');
+
+const otherProject = allProjects.find(
+  item =>
+    item.data.language === other &&
+    item.id.replace(/^(en|cs)-/, '') ===
+      project.id.replace(/^(en|cs)-/, '')
+);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+const imageUrl = (path: string) =>
+  `${base}${path.startsWith('/') ? path : `/${path}`}`;
+
+const otherPath = otherProject
+  ? url(`${other}/curatorial-projects/${otherProject.id.replace(/^(en|cs)-/, '')}/`)
+  : url(`${other}/curatorial-projects/`);
+
+const { Content } = await render(project);
+---
+
+<Base
+  lang={lang}
+  title={project.data.title}
+  otherPath={otherPath}
+>
+  <section class="page-intro">
+    <p class="eyebrow">ARCHIVE / 03</p>
+    <h1>{project.data.title}</h1>
+    <p>
+      {[project.data.venue, project.data.location]
+        .filter(Boolean)
+        .join(' · ')}
+    </p>
+  </section>
+
+  <section class="detail-layout">
+    <div class="detail-image">
+      {project.data.image && (
+        <img
+          src={imageUrl(project.data.image)}
+          alt={project.data.title}
+        />
+      )}
+    </div>
+
+    <div class="detail-info">
+      <p class="eyebrow">
+        {project.data.startDate?.getFullYear() ?? ''}
+      </p>
+
+      <h2>{project.data.title}</h2>
+
+      {project.data.venue && <p>{project.data.venue}</p>}
+      {project.data.location && <p>{project.data.location}</p>}
+
+      {(project.data.startDate || project.data.endDate) && (
+        <p class="muted">
+          {project.data.startDate?.toLocaleDateString(lang)}
+          {project.data.endDate && (
+            <> – {project.data.endDate.toLocaleDateString(lang)}</>
+          )}
+        </p>
+      )}
+
+      {project.data.artists && (
+        <div class="project-artists">
+          <p class="eyebrow">
+            {isCzech ? 'ZÚČASTNĚNÍ UMĚLCI' : 'PARTICIPATING ARTISTS'}
+          </p>
+          <p>{project.data.artists}</p>
+        </div>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {project.data.website && (
+        <p>
+          <a
+            href={project.data.website}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {isCzech ? 'Webové stránky projektu ↗' : 'Project website ↗'}
+          </a>
+        </p>
+      )}
+
+      <p>
+        <a href={url(`${lang}/curatorial-projects/`)}>
+          ← {isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}
+        </a>
+      </p>
+    </div>
+  </section>
+</Base>

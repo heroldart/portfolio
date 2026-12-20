@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { languages } from '../../../data/i18n';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang!;
+const isCzech = lang === 'cs';
+
+const projects = await getCollection(
+  'curatorialProjects',
+  project => project.data.language === lang
+);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+const imageUrl = (path: string) =>
+  `${base}${path.startsWith('/') ? path : `/${path}`}`;
+---
+
+<Base
+  lang={lang}
+  title={isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}
+>
+  <section class="page-intro">
+    <p class="eyebrow">ARCHIVE / 03</p>
+    <h1>{isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}</h1>
+    <p>
+      {isCzech
+        ? 'Výstavní projekty a kurátorská činnost.'
+        : 'Exhibition projects and curatorial practice.'}
+    </p>
+  </section>
+
+  <section class="exhibition-list">
+    {projects.map(project => {
+      const slug = project.id.replace(/^(en|cs)-/, '');
+      const detailUrl = url(`${lang}/curatorial-projects/${slug}/`);
+
+      return (
+        <article class="exhibition-row">
+          <a href={detailUrl} aria-label={`View ${project.data.title}`}>
+            {project.data.image && (
+              <img
+                src={imageUrl(project.data.image)}
+                alt={project.data.title}
+                loading="lazy"
+              />
+            )}
+          </a>
+
+          <div>
+            <p class="eyebrow">
+              {project.data.startDate?.getFullYear() ?? ''}
+            </p>
+            <h2>
+              <a href={detailUrl}>{project.data.title}</a>
+            </h2>
+            <p>
+              {[project.data.venue, project.data.location]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+            <p class="muted">{project.body}</p>
+          </div>
+        </article>
+      );
+    })}
+
+    {projects.length === 0 && (
+      <p class="muted">
+        {isCzech
+          ? 'Přidejte kurátorské projekty v Pages CMS.'
+          : 'Add curatorial projects in Pages CMS.'}
+      </p>
+    )}
+  </section>
+</Base>
