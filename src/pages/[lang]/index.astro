@@ -18,46 +18,78 @@ const works = (
   )
 ).slice(0, 3);
 
-const allProjects = await getCollection(
-  'curatorialProjects',
-  project => project.data.language === lang
-);
-
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
-const datedProjects = allProjects.filter(
-  project => project.data.startDate || project.data.endDate
+const exhibitions = await getCollection(
+  'exhibitions',
+  item => item.data.language === lang
 );
 
-const upcomingOrOngoing = datedProjects
-  .filter(project => {
-    const endDate = project.data.endDate ?? project.data.startDate!;
-    return endDate >= today;
-  })
-  .sort((a, b) => {
-    const dateA = a.data.startDate ?? a.data.endDate!;
-    const dateB = b.data.startDate ?? b.data.endDate!;
-    return dateA.getTime() - dateB.getTime();
-  });
+const projects = await getCollection(
+  'curatorialProjects',
+  item => item.data.language === lang
+);
 
-const latestPast = datedProjects
-  .filter(project => {
-    const endDate = project.data.endDate ?? project.data.startDate!;
-    return endDate < today;
-  })
-  .sort((a, b) => {
-    const dateA = a.data.endDate ?? a.data.startDate!;
-    const dateB = b.data.endDate ?? b.data.startDate!;
-    return dateB.getTime() - dateA.getTime();
-  });
+function selectFeaturedItems(items: any[]) {
+  const dated = items.filter(
+    item => item.data.startDate || item.data.endDate
+  );
 
-const featuredProject = upcomingOrOngoing[0] ?? latestPast[0];
+  const upcoming = dated
+    .filter(item => {
+      const endDate = item.data.endDate ?? item.data.startDate!;
+      return endDate >= today;
+    })
+    .sort((a, b) => {
+      const dateA = a.data.startDate ?? a.data.endDate!;
+      const dateB = b.data.startDate ?? b.data.endDate!;
+      return dateA.getTime() - dateB.getTime();
+    });
+
+  if (upcoming.length > 0) {
+    return upcoming.slice(0, 3);
+  }
+
+  const past = dated
+    .filter(item => {
+      const endDate = item.data.endDate ?? item.data.startDate!;
+      return endDate < today;
+    })
+    .sort((a, b) => {
+      const dateA = a.data.endDate ?? a.data.startDate!;
+      const dateB = b.data.endDate ?? b.data.startDate!;
+      return dateB.getTime() - dateA.getTime();
+    });
+
+  return past.slice(0, 1);
+}
+
+const featuredExhibitions = selectFeaturedItems(exhibitions);
+const featuredProjects = selectFeaturedItems(projects);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 const imageUrl = (path: string) =>
   `${base}${path.startsWith('/') ? path : `/${path}`}`;
+
+function formatDate(date: Date) {
+  return new Intl.DateTimeFormat(
+    isCzech ? 'cs-CZ' : 'en-GB',
+    { month: 'long', year: 'numeric' }
+  ).format(date);
+}
+
+function formatDateRange(start?: Date, end?: Date) {
+  if (start && end) {
+    if (start.getTime() === end.getTime()) return formatDate(start);
+    return `${formatDate(start)} – ${formatDate(end)}`;
+  }
+
+  if (start) return formatDate(start);
+  if (end) return formatDate(end);
+  return '';
+}
 ---
 
 <Base lang={lang} title="Home">
@@ -72,89 +104,156 @@ const imageUrl = (path: string) =>
     </a>
   </section>
 
+  {works.length > 0 && (
+    <section class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">01 / PORTFOLIO</p>
+        <h2>{t.intro}</h2>
+      </div>
+
+      <div class="art-grid">
+        {works.map(work => (
+          <a class="art-card" href={url(`${lang}/works/${work.id}/`)}>
+            <img
+              src={imageUrl(work.data.image)}
+              alt={work.data.title}
+            />
+            <div class="art-meta">
+              <strong>{work.data.title}</strong>
+              <span>{work.data.year ?? ''}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <a class="text-link" href={url(`${lang}/works/`)}>
+        {t.all} <span>↗</span>
+      </a>
+    </section>
+  )}
+
   <section class="section-block">
     <div class="section-heading">
-      <p class="eyebrow">01 / PORTFOLIO</p>
-      <h2>{t.intro}</h2>
+      <p class="eyebrow">02 / EXHIBITIONS</p>
+      <h2>{isCzech ? 'Výstavy' : 'Exhibitions'}</h2>
     </div>
 
-    <div class="art-grid">
-      {works.map(work => (
-        <a class="art-card" href={url(`${lang}/works/${work.id}/`)}>
-          <img
-            src={imageUrl(work.data.image)}
-            alt={work.data.title}
-          />
-          <div class="art-meta">
-            <strong>{work.data.title}</strong>
-            <span>{work.data.year ?? ''}</span>
-          </div>
-        </a>
-      ))}
-    </div>
+    {featuredExhibitions.length > 0 ? (
+      <div class="featured-events">
+        {featuredExhibitions.map(exhibition => (
+          <article class="exhibition-row">
+            <a
+              href={url(
+                `${lang}/exhibitions/${exhibition.id.replace(/^(en|cs)-/, '')}/`
+              )}
+              aria-label={`View ${exhibition.data.title}`}
+            >
+              {exhibition.data.image && (
+                <img
+                  src={imageUrl(exhibition.data.image)}
+                  alt={exhibition.data.title}
+                  loading="lazy"
+                />
+              )}
+            </a>
 
-    {works.length === 0 && (
+            <div>
+              <p class="eyebrow">
+                {formatDateRange(
+                  exhibition.data.startDate,
+                  exhibition.data.endDate
+                )}
+              </p>
+
+              <h2>
+                <a
+                  href={url(
+                    `${lang}/exhibitions/${exhibition.id.replace(/^(en|cs)-/, '')}/`
+                  )}
+                >
+                  {exhibition.data.title}
+                </a>
+              </h2>
+
+              <p>
+                {[exhibition.data.venue, exhibition.data.location]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
       <p class="muted">
-        Add featured paintings in Pages CMS to show them here.
+        {isCzech
+          ? 'Výstavy budou brzy doplněny.'
+          : 'Exhibitions will appear here soon.'}
       </p>
     )}
 
-    <a class="text-link" href={url(`${lang}/works/`)}>
-      {t.all} <span>↗</span>
+    <a class="text-link" href={url(`${lang}/exhibitions/`)}>
+      {isCzech ? 'Všechny výstavy' : 'All exhibitions'}
+      <span>↗</span>
     </a>
   </section>
 
   <section class="section-block">
     <div class="section-heading">
-      <p class="eyebrow">02 / CURATORIAL PRACTICE</p>
+      <p class="eyebrow">03 / CURATORIAL PRACTICE</p>
       <h2>{isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}</h2>
     </div>
 
-    {featuredProject ? (
-      <article class="exhibition-row">
-        <a
-          href={url(
-            `${lang}/curatorial-projects/${featuredProject.id.replace(/^(en|cs)-/, '')}/`
-          )}
-          aria-label={`View ${featuredProject.data.title}`}
-        >
-          {featuredProject.data.image && (
-            <img
-              src={imageUrl(featuredProject.data.image)}
-              alt={featuredProject.data.title}
-              loading="lazy"
-            />
-          )}
-        </a>
-
-        <div>
-          <p class="eyebrow">
-            {featuredProject.data.startDate?.getFullYear() ?? ''}
-            {' / '}
-            {isCzech ? 'VÝBĚR PROJEKTŮ' : 'FEATURED PROJECT'}
-          </p>
-
-          <h2>
+    {featuredProjects.length > 0 ? (
+      <div class="featured-events">
+        {featuredProjects.map(project => (
+          <article class="exhibition-row">
             <a
               href={url(
-                `${lang}/curatorial-projects/${featuredProject.id.replace(/^(en|cs)-/, '')}/`
+                `${lang}/curatorial-projects/${project.id.replace(/^(en|cs)-/, '')}/`
               )}
+              aria-label={`View ${project.data.title}`}
             >
-              {featuredProject.data.title}
+              {project.data.image && (
+                <img
+                  src={imageUrl(project.data.image)}
+                  alt={project.data.title}
+                  loading="lazy"
+                />
+              )}
             </a>
-          </h2>
 
-          <p>
-            {[featuredProject.data.venue, featuredProject.data.location]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
+            <div>
+              <p class="eyebrow">
+                {formatDateRange(
+                  project.data.startDate,
+                  project.data.endDate
+                )}
+              </p>
 
-          {featuredProject.data.artists && (
-            <p class="muted">{featuredProject.data.artists}</p>
-          )}
-        </div>
-      </article>
+              <h2>
+                <a
+                  href={url(
+                    `${lang}/curatorial-projects/${project.id.replace(/^(en|cs)-/, '')}/`
+                  )}
+                >
+                  {project.data.title}
+                </a>
+              </h2>
+
+              <p>
+                {[project.data.venue, project.data.location]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+
+              {project.data.artists && (
+                <p class="muted">{project.data.artists}</p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
     ) : (
       <p class="muted">
         {isCzech
