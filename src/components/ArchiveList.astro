@@ -48,20 +48,34 @@ const years = oldestYear === null
 const pageOldestYear = pageYears.length ? Math.min(...pageYears) : null;
 const pageNewestYear = pageYears.length ? Math.max(...pageYears) : null;
 
+// Reverse the timeline: newest dates on the left, oldest on the right.
 const yearPosition = (year: number) =>
   oldestYear === timelineEndYear
     ? 0
-    : ((year - oldestYear!) / (timelineEndYear - oldestYear!)) * 100;
+    : 100 - ((year - oldestYear!) / (timelineEndYear - oldestYear!)) * 100;
+
+// Find the nearest newer archive year, which may be on the previous page.
+const newerYears = pageNewestYear === null
+  ? []
+  : archiveYears.filter(year => year > pageNewestYear);
+
+const adjacentNewerYear = newerYears.length
+  ? Math.min(...newerYears)
+  : null;
 
 const highlightStart =
-  pageOldestYear !== null ? yearPosition(pageOldestYear) : 0;
+  page === 1
+    ? (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0)
+    : (adjacentNewerYear !== null
+        ? yearPosition(adjacentNewerYear)
+        : (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0));
 
 const highlightEnd =
-  pageNewestYear !== null
-    ? pageNewestYear >= (newestArchiveYear ?? currentYear)
-      ? 100
-      : yearPosition(pageNewestYear)
-    : 0;
+  page === 1
+    ? 0
+    : (pageOldestYear !== null ? yearPosition(pageOldestYear) : 0);
+
+const highlightWidth = Math.max(0, highlightEnd - highlightStart);
 
 const archivePath = `${lang}/${archiveType}`;
 const pageUrl = (number: number) =>
@@ -99,7 +113,7 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
         <div class="archive-timeline-track">
           <span
             class="archive-timeline-range"
-            style={`left: ${highlightStart}%; width: ${Math.max(0, highlightEnd - highlightStart)}%`}
+            style={`left: ${highlightStart}%; width: ${highlightWidth}%`}
           ></span>
           {years.map(year => (
             <span

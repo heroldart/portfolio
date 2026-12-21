@@ -1500,11 +1500,11 @@ footer a[href*="/privacy/"]:hover {
 }
 
 .archive-timeline-year:first-child {
-  transform: none;
+  transform: translateX(-100%);
 }
 
 .archive-timeline-year:last-child {
-  transform: translateX(-100%);
+  transform: none;
 }
 
 .archive-timeline-year[hidden] {
