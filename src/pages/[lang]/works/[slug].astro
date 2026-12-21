@@ -26,9 +26,17 @@ const lang = Astro.params.lang!;
 const settings = await getSiteSettings(lang as 'en' | 'cs');
 const other = lang === 'en' ? 'cs' : 'en';
 
-const artworkDescription = lang === 'cs'
-  ? `${work.data.title}${work.data.year ? ` (${work.data.year})` : ''}. ${work.data.technique ? `Technika: ${work.data.technique}.` : ''} ${work.data.dimensions ? `Rozměry: ${work.data.dimensions}.` : ''} Dílo z portfolia výtvarného umělce.`
-  : `${work.data.title}${work.data.year ? ` (${work.data.year})` : ''}. ${work.data.technique ? `${work.data.technique}.` : ''} ${work.data.dimensions ? `${work.data.dimensions}.` : ''} Explore this artwork in the artist's portfolio.`;
+const artworkDescription = [
+  work.data.title,
+  work.data.year ? `(${work.data.year})` : '',
+  work.data.technique
+    ? `${settings.artworkTechniqueLabel}: ${work.data.technique}`
+    : '',
+  work.data.dimensions
+    ? `${settings.artworkDimensionsLabel}: ${work.data.dimensions}`
+    : '',
+  settings.seoDescription
+].filter(Boolean).join('. ');
 
 const allWorks = await getCollection('works');
 

@@ -19,7 +19,9 @@ const translatedPath = otherPath ?? path.replace(`/${locale}/`, `/${other}/`);
 const url = (page: string) => `${base}/${locale}/${page}`;
 const siteUrl = 'https://heroldart.github.io';
 const canonicalUrl = `${siteUrl}${path}`;
-const pageTitle = `${title ?? settings.brandName} — ${settings.brandName}`;
+const pageTitle = title === settings.brandName
+  ? settings.brandName
+  : `${title ?? settings.brandName} — ${settings.brandName}`;
 const pageDescription = description ?? settings.seoDescription;
 ---
 <!doctype html>
