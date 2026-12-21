@@ -733,15 +733,3 @@ content:
         position: prefix
         separator: "-"
         default: explicit
-      - name: timelineVisibility
-        label: Timeline visibility
-        type: select
-        default: multiple-pages
-        options:
-          values:
-            - value: always
-              label: Always
-            - value: multiple-pages
-              label: Only with multiple pages
-            - value: never
-              label: Never
