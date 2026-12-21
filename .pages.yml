@@ -655,6 +655,19 @@ content:
 
         type: text
 
+      - name: timelineVisibility
+        label: Timeline visibility
+        type: select
+        default: multiple-pages
+        options:
+          values:
+            - name: always
+              label: Always
+            - name: multiple-pages
+              label: Only with multiple pages
+            - name: never
+              label: Never
+
     i18n:
 
       scheme: files
