@@ -1,6 +1,6 @@
 ---
 language: cs
-exhibitionsPerPage: 10
+exhibitionsPerPage: 1
 curatorialProjectsPerPage: 10
 brandName: ARTIST NAME
 brandDescriptor: MALÍŘ
