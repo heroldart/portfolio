@@ -173,6 +173,21 @@ content:
       - name: image
         label: Exhibition image
         type: image
+      - name: gallery
+        label: Gallery images
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: caption
+            label: Caption
+            type: text
       - name: promote
         label: Promote on homepage
         type: boolean
@@ -231,6 +246,21 @@ content:
       - name: image
         label: Main project image
         type: image
+      - name: gallery
+        label: Gallery images
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: caption
+            label: Caption
+            type: text
       - name: promote
         label: Promote on homepage
         type: boolean
