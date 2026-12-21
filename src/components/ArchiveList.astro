@@ -77,9 +77,7 @@ const highlightStart =
         : (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0));
 
 const highlightEnd =
-  page === 1
-    ? (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0)
-    : (pageOldestYear !== null ? yearPosition(pageOldestYear) : 0);
+  pageOldestYear !== null ? yearPosition(pageOldestYear) : 0;
 
 const highlightWidth = Math.max(0, highlightEnd - highlightStart);
 
