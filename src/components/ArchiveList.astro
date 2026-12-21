@@ -36,7 +36,13 @@ const pageYears = entries
 const oldestYear = archiveYears[0] ?? null;
 const newestArchiveYear = archiveYears[archiveYears.length - 1] ?? null;
 const currentYear = new Date().getFullYear();
-const timelineEndYear = Math.max(currentYear, newestArchiveYear ?? currentYear);
+const naturalTimelineEnd = Math.max(currentYear, newestArchiveYear ?? currentYear);
+
+// Give a single-year archive a visible interval between its year and Now.
+const timelineEndYear =
+  oldestYear !== null && oldestYear === naturalTimelineEnd
+    ? naturalTimelineEnd + 1
+    : naturalTimelineEnd;
 
 const years = oldestYear === null
   ? []
