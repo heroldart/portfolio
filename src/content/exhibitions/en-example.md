@@ -11,6 +11,10 @@ gallery:
   - image: /uploads/Terrace.jpg
     caption: Second image
 promote: true
+summary: >-
+  An exhibition exploring the relationship between memory, identity and the
+  human figure. A selection of paintings and studies reflects on how personal
+  experiences shape our perception of ourselves and the world around us.
 ---
 An exhibition exploring the relationship between **memory, identity and the human figure**.
 
