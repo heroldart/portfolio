@@ -1,5 +1,6 @@
 
 ---
+import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { labels, languages } from '../../../data/i18n';
@@ -36,8 +37,6 @@ const otherExhibition = allExhibitions.find(
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
-const imageUrl = (path: string) =>
-  `${base}${path.startsWith('/') ? path : `/${path}`}`;
 
 const otherPath = otherExhibition
   ? url(`${other}/exhibitions/${otherExhibition.id.replace(/^(en|cs)-/, '')}/`)
@@ -65,7 +64,9 @@ const { Content } = await render(exhibition);
     <div class="detail-image">
       {exhibition.data.image && (
         <img
-          src={imageUrl(exhibition.data.image)}
+          src={getImageSources(exhibition.data.image, base).src}
+          srcset={getImageSources(exhibition.data.image, base).srcset}
+          sizes={getImageSources(exhibition.data.image, base).sizes}
           alt={exhibition.data.title}
         />
       )}

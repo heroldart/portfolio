@@ -1,12 +1,11 @@
 ---
+import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { labels, languages } from '../../../data/i18n';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
-const imageUrl = (path: string) =>
-  `${base}${path.startsWith('/') ? path : `/${path}`}`;
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -87,7 +86,7 @@ const primaryTheme = allThemes.find(
 const lightboxWorks = collectionWorks.map(item => ({
   title: item.data.title,
   year: item.data.year ?? '',
-  image: imageUrl(item.data.image)
+  image: getImageSources(item.data.image, base).large
 }));
 ---
 
@@ -105,7 +104,9 @@ const lightboxWorks = collectionWorks.map(item => ({
         aria-label={lang === 'cs' ? 'Zvětšit obraz' : 'Enlarge artwork'}
       >
         <img
-          src={imageUrl(work.data.image)}
+          src={getImageSources(work.data.image, base).src}
+          srcset={getImageSources(work.data.image, base).srcset}
+          sizes={getImageSources(work.data.image, base).sizes}
           alt={work.data.title}
         />
       </button>
@@ -223,7 +224,7 @@ const lightboxWorks = collectionWorks.map(item => ({
     <div class="lightbox-content">
       <img
         id="detail-lightbox-image"
-        src={imageUrl(work.data.image)}
+        src={getImageSources(work.data.image, base).large}
         alt={work.data.title}
       />
 

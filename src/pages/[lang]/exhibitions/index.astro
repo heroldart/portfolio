@@ -1,5 +1,6 @@
 
 ---
+import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { labels, languages } from '../../../data/i18n';
@@ -17,8 +18,6 @@ const exhibitions = await getCollection(
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
-const imageUrl = (path: string) =>
-  `${base}${path.startsWith('/') ? path : `/${path}`}`;
 ---
 
 <Base lang={lang} title={t.exhibitions}>
@@ -38,7 +37,9 @@ const imageUrl = (path: string) =>
           <a href={detailUrl} aria-label={`View ${ex.data.title}`}>
             {ex.data.image && (
               <img
-                src={imageUrl(ex.data.image)}
+                src={getImageSources(ex.data.image, base).src}
+                srcset={getImageSources(ex.data.image, base).srcset}
+                sizes={getImageSources(ex.data.image, base).sizes}
                 alt={ex.data.title}
                 loading="lazy"
               />

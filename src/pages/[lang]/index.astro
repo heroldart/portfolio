@@ -1,4 +1,5 @@
 ---
+import { getImageSources } from '../../utils/images';
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { labels, languages, isLanguage } from '../../data/i18n';
@@ -89,8 +90,6 @@ const featuredProjects = selectFeaturedItems(projects);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
-const imageUrl = (path: string) =>
-  `${base}${path.startsWith('/') ? path : `/${path}`}`;
 
 function formatDate(date: Date) {
   return new Intl.DateTimeFormat(
@@ -134,7 +133,9 @@ function formatDateRange(start?: Date, end?: Date) {
         {works.map(work => (
           <a class="art-card" href={url(`${lang}/works/${work.id}/`)}>
             <img
-              src={imageUrl(work.data.image)}
+              src={getImageSources(work.data.image, base).src}
+              srcset={getImageSources(work.data.image, base).srcset}
+              sizes={getImageSources(work.data.image, base).sizes}
               alt={work.data.title}
             />
             <div class="art-meta">
@@ -169,7 +170,9 @@ function formatDateRange(start?: Date, end?: Date) {
             >
               {exhibition.data.image && (
                 <img
-                  src={imageUrl(exhibition.data.image)}
+                  src={getImageSources(exhibition.data.image, base).src}
+                  srcset={getImageSources(exhibition.data.image, base).srcset}
+                  sizes={getImageSources(exhibition.data.image, base).sizes}
                   alt={exhibition.data.title}
                   loading="lazy"
                 />
@@ -235,7 +238,9 @@ function formatDateRange(start?: Date, end?: Date) {
             >
               {project.data.image && (
                 <img
-                  src={imageUrl(project.data.image)}
+                  src={getImageSources(project.data.image, base).src}
+                  srcset={getImageSources(project.data.image, base).srcset}
+                  sizes={getImageSources(project.data.image, base).sizes}
                   alt={project.data.title}
                   loading="lazy"
                 />

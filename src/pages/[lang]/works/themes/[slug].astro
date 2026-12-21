@@ -1,13 +1,12 @@
 
 ---
+import { getImageSources } from '../../../../utils/images';
 import Base from '../../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { labels } from '../../../../data/i18n';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
-const imageUrl = (path: string) =>
-  `${base}${path.startsWith('/') ? path : `/${path}`}`;
 
 export async function getStaticPaths() {
   const themes = await getCollection('themes');
@@ -85,7 +84,9 @@ const categories = [...new Set(
           href={url(`${lang}/works/${work.id}/`)}
         >
           <img
-            src={imageUrl(work.data.image)}
+            src={getImageSources(work.data.image, base).src}
+            srcset={getImageSources(work.data.image, base).srcset}
+            sizes={getImageSources(work.data.image, base).sizes}
             alt={work.data.title}
             loading="lazy"
           />
