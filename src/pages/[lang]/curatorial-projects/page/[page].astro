@@ -1,0 +1,46 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { languages } from '../../../../data/i18n';
+import { getSiteSettings } from '../../../../utils/site-settings';
+import ArchiveList from '../../../../components/ArchiveList.astro';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 10;
+  const paths = [];
+
+  for (const lang of languages) {
+    const entries = await getCollection('curatorialProjects', entry => entry.data.language === lang);
+    const settingsEntries = await getCollection('settings', entry => entry.data.language === lang);
+    const PAGE_SIZE = settingsEntries[0]?.data.curatorialProjectsPerPage ?? 10;
+    const totalPages = Math.ceil(entries.length / PAGE_SIZE);
+
+    for (let page = 2; page <= totalPages; page++) {
+      paths.push({ params: { lang, page: String(page) } });
+    }
+  }
+
+  return paths;
+}
+
+const lang = Astro.params.lang!;
+const page = Number(Astro.params.page);
+const settings = await getSiteSettings(lang as 'en' | 'cs');
+const PAGE_SIZE = settings.curatorialProjectsPerPage || 10;
+const allEntries = await getCollection('curatorialProjects', entry => entry.data.language === lang);
+
+const sortedEntries = allEntries.sort((a, b) =>
+  (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0)
+);
+
+const entries = sortedEntries.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
+---
+<Base lang={lang} title={`${settings.navCuratorialProjects} — ${lang === 'cs' ? 'Strana' : 'Page'} ${page}`}>
+  <section class="page-intro">
+    <p class="eyebrow">{settings.curatorialEyebrow}</p>
+    <h1>{settings.navCuratorialProjects}</h1>
+    <p>{settings.curatorialDescription}</p>
+  </section>
+  <ArchiveList entries={entries} lang={lang} archiveType="curatorial-projects" page={page} totalPages={totalPages} />
+</Base>

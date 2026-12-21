@@ -327,6 +327,22 @@ content:
 
               label: Czech
 
+      - name: exhibitionsPerPage
+
+        label: Exhibitions per page
+
+        type: number
+
+        min: 1
+
+      - name: curatorialProjectsPerPage
+
+        label: Curatorial projects per page
+
+        type: number
+
+        min: 1
+
       - name: brandName
 
         label: Brand name

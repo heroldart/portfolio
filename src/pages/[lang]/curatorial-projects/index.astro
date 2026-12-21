@@ -1,9 +1,9 @@
 ---
-import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { languages } from '../../../data/i18n';
 import { getSiteSettings } from '../../../utils/site-settings';
+import ArchiveList from '../../../components/ArchiveList.astro';
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }));
@@ -11,72 +11,25 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang!;
 const settings = await getSiteSettings(lang as 'en' | 'cs');
+const PAGE_SIZE = settings.curatorialProjectsPerPage || 10;
+const allEntries = await getCollection('curatorialProjects', entry => entry.data.language === lang);
 
-const projects = await getCollection(
-  'curatorialProjects',
-  project => project.data.language === lang
+const sortedEntries = allEntries.sort((a, b) =>
+  (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0)
 );
 
-const renderedProjects = await Promise.all(
-  projects.map(async project => ({
-    project,
-    Content: (await render(project)).Content
-  }))
-);
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+const entries = sortedEntries.slice(0, PAGE_SIZE);
+const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
 ---
-
-<Base
-  lang={lang}
-  title={settings.navCuratorialProjects}
->
+<Base lang={lang} title={settings.navCuratorialProjects}>
   <section class="page-intro">
     <p class="eyebrow">{settings.curatorialEyebrow}</p>
     <h1>{settings.navCuratorialProjects}</h1>
     <p>{settings.curatorialDescription}</p>
   </section>
-
-  <section class="exhibition-list">
-    {renderedProjects.map(({ project, Content }) => {
-      const slug = project.id.replace(/^(en|cs)-/, '');
-      const detailUrl = url(`${lang}/curatorial-projects/${slug}/`);
-
-      return (
-        <article class="exhibition-row">
-          <a href={detailUrl} aria-label={`${settings.exhibitionsViewLabel} ${project.data.title}`}>
-            {project.data.image && (
-              <img
-                src={getImageSources(project.data.image, base).src}
-                srcset={getImageSources(project.data.image, base).srcset}
-                sizes={getImageSources(project.data.image, base).sizes}
-                alt={project.data.title}
-                loading="lazy"
-              />
-            )}
-          </a>
-
-          <div>
-            <p class="eyebrow">
-              {project.data.startDate?.getFullYear() ?? ''}
-            </p>
-            <h2>
-              <a href={detailUrl}>{project.data.title}</a>
-            </h2>
-            <p>
-              {[project.data.venue, project.data.location]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-            <div class="muted project-description"><Content /></div>
-          </div>
-        </article>
-      );
-    })}
-
-    {projects.length === 0 && (
-      <p class="muted">{settings.curatorialEmpty}</p>
-    )}
-  </section>
+  {entries.length > 0 ? (
+    <ArchiveList entries={entries} lang={lang} archiveType="curatorial-projects" page={1} totalPages={totalPages} />
+  ) : (
+    <section class="exhibition-list"><p class="muted">{settings.curatorialEmpty}</p></section>
+  )}
 </Base>

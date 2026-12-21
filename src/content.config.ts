@@ -84,6 +84,8 @@ const settings = defineCollection({
   loader: glob({ base: './src/content/settings', pattern: '**/*.md' }),
   schema: z.object({
     language: z.enum(['en', 'cs']),
+    exhibitionsPerPage: z.number().int().min(1).default(10),
+    curatorialProjectsPerPage: z.number().int().min(1).default(10),
     brandName: z.string().default(''),
     brandDescriptor: z.string().default(''),
     seoDescription: z.string().default(''),

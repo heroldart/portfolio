@@ -1,10 +1,9 @@
-
 ---
-import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { languages } from '../../../data/i18n';
 import { getSiteSettings } from '../../../utils/site-settings';
+import ArchiveList from '../../../components/ArchiveList.astro';
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }));
@@ -12,68 +11,25 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang!;
 const settings = await getSiteSettings(lang as 'en' | 'cs');
-const exhibitions = await getCollection(
-  'exhibitions',
-  e => e.data.language === lang
+const PAGE_SIZE = settings.exhibitionsPerPage || 10;
+const allEntries = await getCollection('exhibitions', entry => entry.data.language === lang);
+
+const sortedEntries = allEntries.sort((a, b) =>
+  (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0)
 );
 
-const renderedExhibitions = await Promise.all(
-  exhibitions.map(async exhibition => ({
-    exhibition,
-    Content: (await render(exhibition)).Content
-  }))
-);
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+const entries = sortedEntries.slice(0, PAGE_SIZE);
+const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
 ---
-
 <Base lang={lang} title={settings.navExhibitions}>
   <section class="page-intro">
     <p class="eyebrow">{settings.exhibitionsEyebrow}</p>
     <h1>{settings.navExhibitions}</h1>
     <p>{settings.exhibitionsDescription}</p>
   </section>
-
-  <section class="exhibition-list">
-    {renderedExhibitions.map(({ exhibition: ex, Content }) => {
-      const slug = ex.id.replace(/^(en|cs)-/, '');
-      const detailUrl = url(`${lang}/exhibitions/${slug}/`);
-
-      return (
-        <article class="exhibition-row">
-          <a href={detailUrl} aria-label={`${settings.exhibitionsViewLabel} ${ex.data.title}`}>
-            {ex.data.image && (
-              <img
-                src={getImageSources(ex.data.image, base).src}
-                srcset={getImageSources(ex.data.image, base).srcset}
-                sizes={getImageSources(ex.data.image, base).sizes}
-                alt={ex.data.title}
-                loading="lazy"
-              />
-            )}
-          </a>
-
-          <div>
-            <p class="eyebrow">
-              {ex.data.startDate?.getFullYear() ?? ''}
-            </p>
-            <h2>
-              <a href={detailUrl}>{ex.data.title}</a>
-            </h2>
-            <p>
-              {[ex.data.venue, ex.data.location]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-            <div class="muted exhibition-description"><Content /></div>
-          </div>
-        </article>
-      );
-    })}
-
-    {exhibitions.length === 0 && (
-      <p class="muted">{settings.exhibitionsEmpty}</p>
-    )}
-  </section>
+  {entries.length > 0 ? (
+    <ArchiveList entries={entries} lang={lang} archiveType="exhibitions" page={1} totalPages={totalPages} />
+  ) : (
+    <section class="exhibition-list"><p class="muted">{settings.exhibitionsEmpty}</p></section>
+  )}
 </Base>

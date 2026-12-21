@@ -1,0 +1,125 @@
+---
+interface Props {
+  entries: any[];
+  lang: string;
+  archiveType: 'exhibitions' | 'curatorial-projects';
+  page: number;
+  totalPages: number;
+}
+
+const { entries, lang, archiveType, page, totalPages } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+
+const years = entries
+  .map(entry => entry.data.startDate?.getFullYear())
+  .filter((year): year is number => typeof year === 'number');
+
+const oldestYear = years.length ? Math.min(...years) : null;
+const newestYear = years.length ? Math.max(...years) : null;
+
+const archivePath = `${lang}/${archiveType}`;
+const pageUrl = (number: number) =>
+  number === 1
+    ? url(`${archivePath}/`)
+    : url(`${archivePath}/page/${number}/`);
+
+const fullRange = oldestYear !== null && newestYear !== null
+  ? newestYear - oldestYear
+  : 0;
+
+const timelineStart = oldestYear;
+const timelineEnd = newestYear;
+
+const segmentLeft = fullRange > 0
+  ? ((oldestYear! - timelineStart!) / fullRange) * 100
+  : 0;
+
+const segmentWidth = fullRange > 0
+  ? Math.max(5, ((newestYear! - oldestYear!) / fullRange) * 100)
+  : 100;
+
+const previousLabel = lang === 'cs' ? 'Předchozí' : 'Previous';
+const nextLabel = lang === 'cs' ? 'Další' : 'Next';
+const pageLabel = lang === 'cs' ? 'Strana' : 'Page';
+const ofLabel = lang === 'cs' ? 'z' : 'of';
+---
+
+{entries.length > 0 && (
+  <>
+    <section class="archive-timeline" aria-label={lang === 'cs' ? 'Časová osa archivu' : 'Archive timeline'}>
+      <div class="archive-timeline-labels">
+        <span>{oldestYear}</span>
+        <span>{newestYear}</span>
+      </div>
+      <div class="archive-timeline-track">
+        <span
+          class="archive-timeline-range"
+          style={`left:${segmentLeft}%;width:${segmentWidth}%`}
+        ></span>
+      </div>
+      <p>
+        {lang === 'cs' ? 'Tato strana pokrývá roky' : 'This page covers'}
+        {' '}
+        <strong>{oldestYear === newestYear ? oldestYear : `${oldestYear}–${newestYear}`}</strong>
+      </p>
+    </section>
+
+    <section class="exhibition-list">
+      {entries.map(entry => {
+        const slug = entry.id.replace(/^(en|cs)-/, '');
+        const detailUrl = url(`${lang}/${archiveType}/${slug}/`);
+
+        return (
+          <article class="exhibition-row">
+            <a href={detailUrl} aria-label={`${lang === 'cs' ? 'Zobrazit' : 'View'} ${entry.data.title}`}>
+              {entry.data.image && (
+                <img
+                  src={entry.data.image}
+                  alt={entry.data.title}
+                  loading="lazy"
+                />
+              )}
+            </a>
+            <div>
+              <p class="eyebrow">{entry.data.startDate?.getFullYear() ?? ''}</p>
+              <h2><a href={detailUrl}>{entry.data.title}</a></h2>
+              <p>
+                {[entry.data.venue, entry.data.location]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+              <p class="muted">{entry.body}</p>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    {totalPages > 1 && (
+      <nav class="archive-pagination" aria-label={lang === 'cs' ? 'Stránkování' : 'Pagination'}>
+        {page > 1 ? (
+          <a href={pageUrl(page - 1)}>{previousLabel}</a>
+        ) : <span class="disabled">{previousLabel}</span>}
+
+        <div class="archive-page-numbers">
+          {Array.from({ length: totalPages }, (_, index) => index + 1).map(number => (
+            <a
+              href={pageUrl(number)}
+              class:list={{ active: number === page }}
+              aria-current={number === page ? 'page' : undefined}
+            >
+              {number}
+            </a>
+          ))}
+        </div>
+
+        <span class="archive-page-count">{pageLabel} {page} {ofLabel} {totalPages}</span>
+
+        {page < totalPages ? (
+          <a href={pageUrl(page + 1)}>{nextLabel}</a>
+        ) : <span class="disabled">{nextLabel}</span>}
+      </nav>
+    )}
+  </>
+)}
