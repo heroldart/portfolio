@@ -3,13 +3,14 @@ import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { languages } from '../../../data/i18n';
+import { getSiteSettings } from '../../../utils/site-settings';
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang!;
-const isCzech = lang === 'cs';
+const settings = await getSiteSettings(lang as 'en' | 'cs');
 
 const projects = await getCollection(
   'curatorialProjects',
@@ -22,16 +23,12 @@ const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
 <Base
   lang={lang}
-  title={isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}
+  title={settings.navCuratorialProjects}
 >
   <section class="page-intro">
-    <p class="eyebrow">ARCHIVE</p>
-    <h1>{isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}</h1>
-    <p>
-      {isCzech
-        ? 'Výstavní projekty a kurátorská činnost.'
-        : 'Exhibition projects and curatorial practice.'}
-    </p>
+    <p class="eyebrow">{settings.curatorialEyebrow}</p>
+    <h1>{settings.navCuratorialProjects}</h1>
+    <p>{settings.curatorialDescription}</p>
   </section>
 
   <section class="exhibition-list">
@@ -41,7 +38,7 @@ const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
       return (
         <article class="exhibition-row">
-          <a href={detailUrl} aria-label={`View ${project.data.title}`}>
+          <a href={detailUrl} aria-label={`${settings.exhibitionsViewLabel} ${project.data.title}`}>
             {project.data.image && (
               <img
                 src={getImageSources(project.data.image, base).src}
@@ -72,11 +69,7 @@ const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
     })}
 
     {projects.length === 0 && (
-      <p class="muted">
-        {isCzech
-          ? 'Přidejte kurátorské projekty v Pages CMS.'
-          : 'Add curatorial projects in Pages CMS.'}
-      </p>
+      <p class="muted">{settings.curatorialEmpty}</p>
     )}
   </section>
 </Base>

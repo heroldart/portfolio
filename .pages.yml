@@ -253,6 +253,364 @@ content:
         separator: "-"
         default: explicit
 
+  - name: settings
+
+    label: Website Settings
+
+    type: collection
+
+    path: src/content/settings
+
+    filename: "{primary}.md"
+
+    view:
+
+      primary: language
+
+      fields: [language]
+
+    fields:
+
+      - name: language
+
+        label: Language
+
+        type: select
+
+        required: true
+
+        options:
+
+          values:
+
+            - name: en
+
+              label: English
+
+            - name: cs
+
+              label: Czech
+
+      - name: brandName
+
+        label: Brand name
+
+        type: text
+
+      - name: brandDescriptor
+
+        label: Brand descriptor
+
+        type: text
+
+      - name: seoDescription
+
+        label: Seo description
+
+        type: text
+
+      - name: navWorks
+
+        label: Nav works
+
+        type: text
+
+      - name: navExhibitions
+
+        label: Nav exhibitions
+
+        type: text
+
+      - name: navCuratorialProjects
+
+        label: Nav curatorial projects
+
+        type: text
+
+      - name: navAbout
+
+        label: Nav about
+
+        type: text
+
+      - name: navContact
+
+        label: Nav contact
+
+        type: text
+
+      - name: navPrivacy
+
+        label: Nav privacy
+
+        type: text
+
+      - name: menuOpen
+
+        label: Menu open
+
+        type: text
+
+      - name: menuClose
+
+        label: Menu close
+
+        type: text
+
+      - name: navLabel
+
+        label: Nav label
+
+        type: text
+
+      - name: languageSwitchLabel
+
+        label: Language switch label
+
+        type: text
+
+      - name: footerCopyright
+
+        label: Footer copyright
+
+        type: text
+
+      - name: footerAttribution
+
+        label: Footer attribution
+
+        type: text
+
+      - name: homeEyebrow
+
+        label: Home eyebrow
+
+        type: text
+
+      - name: homeTitle
+
+        label: Home title
+
+        type: text
+
+      - name: homeIntro
+
+        label: Home intro
+
+        type: text
+
+      - name: homeWorksHeading
+
+        label: Home works heading
+
+        type: text
+
+      - name: homeExhibitionsHeading
+
+        label: Home exhibitions heading
+
+        type: text
+
+      - name: homeCuratorialHeading
+
+        label: Home curatorial heading
+
+        type: text
+
+      - name: homeWorksLink
+
+        label: Home works link
+
+        type: text
+
+      - name: homeExhibitionsLink
+
+        label: Home exhibitions link
+
+        type: text
+
+      - name: homeCuratorialLink
+
+        label: Home curatorial link
+
+        type: text
+
+      - name: worksEyebrow
+
+        label: Works eyebrow
+
+        type: text
+
+      - name: worksDescription
+
+        label: Works description
+
+        type: text
+
+      - name: worksEmpty
+
+        label: Works empty
+
+        type: text
+
+      - name: themesEyebrow
+
+        label: Themes eyebrow
+
+        type: text
+
+      - name: themesFilterLabel
+
+        label: Themes filter label
+
+        type: text
+
+      - name: themesAllLabel
+
+        label: Themes all label
+
+        type: text
+
+      - name: themesEmpty
+
+        label: Themes empty
+
+        type: text
+
+      - name: themesBack
+
+        label: Themes back
+
+        type: text
+
+      - name: exhibitionsEyebrow
+
+        label: Exhibitions eyebrow
+
+        type: text
+
+      - name: exhibitionsDescription
+
+        label: Exhibitions description
+
+        type: text
+
+      - name: exhibitionsEmpty
+
+        label: Exhibitions empty
+
+        type: text
+
+      - name: exhibitionsViewLabel
+
+        label: Exhibitions view label
+
+        type: text
+
+      - name: curatorialEyebrow
+
+        label: Curatorial eyebrow
+
+        type: text
+
+      - name: curatorialDescription
+
+        label: Curatorial description
+
+        type: text
+
+      - name: curatorialEmpty
+
+        label: Curatorial empty
+
+        type: text
+
+      - name: curatorialArtistsLabel
+
+        label: Curatorial artists label
+
+        type: text
+
+      - name: curatorialWebsiteLabel
+
+        label: Curatorial website label
+
+        type: text
+
+      - name: curatorialBack
+
+        label: Curatorial back
+
+        type: text
+
+      - name: artworkCategoryLabel
+
+        label: Artwork category label
+
+        type: text
+
+      - name: artworkTechniqueLabel
+
+        label: Artwork technique label
+
+        type: text
+
+      - name: artworkDimensionsLabel
+
+        label: Artwork dimensions label
+
+        type: text
+
+      - name: artworkThemesLabel
+
+        label: Artwork themes label
+
+        type: text
+
+      - name: artworkBack
+
+        label: Artwork back
+
+        type: text
+
+      - name: artworkPrevious
+
+        label: Artwork previous
+
+        type: text
+
+      - name: artworkNext
+
+        label: Artwork next
+
+        type: text
+
+      - name: artworkClose
+
+        label: Artwork close
+
+        type: text
+
+      - name: artworkEnlarge
+
+        label: Artwork enlarge
+
+        type: text
+
+    i18n:
+
+      scheme: files
+
+      path:
+
+        type: filename
+
+        position: prefix
+
+        separator: "-"
+
+        default: explicit
+
   - name: pages
     label: Website Pages
     type: collection

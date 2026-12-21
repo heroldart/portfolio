@@ -2,7 +2,8 @@
 import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { labels, languages } from '../../../data/i18n';
+import { languages } from '../../../data/i18n';
+import { getSiteSettings } from '../../../utils/site-settings';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
@@ -22,6 +23,7 @@ export async function getStaticPaths() {
 
 const { work } = Astro.props;
 const lang = Astro.params.lang!;
+const settings = await getSiteSettings(lang as 'en' | 'cs');
 const other = lang === 'en' ? 'cs' : 'en';
 
 const artworkDescription = lang === 'cs'
@@ -40,7 +42,7 @@ const otherPath = otherWork
   ? url(`${other}/works/${otherWork.id}/`)
   : url(`${other}/works/`);
 
-const t = labels[lang as keyof typeof labels];
+
 const allThemes = await getCollection('themes');
 
 const workThemes = allThemes.filter(
@@ -101,7 +103,7 @@ const lightboxWorks = collectionWorks.map(item => ({
       <button
         class="detail-lightbox-trigger"
         id="detail-lightbox-trigger"
-        aria-label={lang === 'cs' ? 'Zvětšit obraz' : 'Enlarge artwork'}
+        aria-label={settings.artworkEnlarge}
       >
         <img
           src={getImageSources(work.data.image, base).src}
@@ -113,28 +115,28 @@ const lightboxWorks = collectionWorks.map(item => ({
     </div>
 
     <div class="detail-copy">
-      <p class="eyebrow">ARTWORK / {work.data.year ?? ''}</p>
+      <p class="eyebrow">{settings.artworkEyebrow} / {work.data.year ?? ''}</p>
 
       <h1>{work.data.title}</h1>
 
       <dl>
         {work.data.category && (
           <>
-            <dt>{lang === 'cs' ? 'Kategorie' : 'Category'}</dt>
+            <dt>{settings.artworkCategoryLabel}</dt>
             <dd>{work.data.category}</dd>
           </>
         )}
 
         {work.data.technique && (
           <>
-            <dt>{t.technique}</dt>
+            <dt>{settings.artworkTechniqueLabel}</dt>
             <dd>{work.data.technique}</dd>
           </>
         )}
 
         {work.data.dimensions && (
           <>
-            <dt>{lang === 'cs' ? 'Rozměry' : 'Dimensions'}</dt>
+            <dt>{settings.artworkDimensionsLabel}</dt>
             <dd>{work.data.dimensions}</dd>
           </>
         )}
@@ -143,7 +145,7 @@ const lightboxWorks = collectionWorks.map(item => ({
       {workThemes.length > 0 && (
         <div class="artwork-themes">
           <p class="eyebrow">
-            {lang === 'cs' ? 'TÉMATA' : 'THEMES'}
+            {settings.artworkThemesLabel}
           </p>
 
           <div class="artwork-theme-links">
@@ -157,15 +159,15 @@ const lightboxWorks = collectionWorks.map(item => ({
       )}
 
       <a class="text-link" href={url(`${lang}/works/`)}>
-        ← {t.back}
+        ← {settings.artworkBack}
       </a>
     </div>
   </section>
 
   {collectionWorks.length > 1 && (
-    <nav class="artwork-navigation" aria-label={lang === 'cs' ? 'Navigace mezi díly' : 'Artwork navigation'}>
+    <nav class="artwork-navigation" aria-label={settings.artworkNavigationLabel}>
       <p class="eyebrow">
-        {lang === 'cs' ? 'DALŠÍ DÍLA V KOLEKCI' : 'MORE FROM THIS COLLECTION'}
+        {settings.artworkMoreFromCollection}
         {primaryTheme && ` / ${primaryTheme.data.title}`}
       </p>
 
@@ -174,7 +176,7 @@ const lightboxWorks = collectionWorks.map(item => ({
           {previousWork && (
             <a href={url(`${lang}/works/${previousWork.id}/`)}>
               <span class="navigation-direction">
-                ← {lang === 'cs' ? 'PŘEDCHOZÍ' : 'PREVIOUS'}
+                ← {settings.artworkPrevious}
               </span>
               <strong>{previousWork.data.title}</strong>
               <span>{previousWork.data.year ?? ''}</span>
@@ -186,7 +188,7 @@ const lightboxWorks = collectionWorks.map(item => ({
           {nextWork && (
             <a href={url(`${lang}/works/${nextWork.id}/`)}>
               <span class="navigation-direction">
-                {lang === 'cs' ? 'DALŠÍ' : 'NEXT'} →
+                {settings.artworkNext} →
               </span>
               <strong>{nextWork.data.title}</strong>
               <span>{nextWork.data.year ?? ''}</span>
@@ -202,21 +204,21 @@ const lightboxWorks = collectionWorks.map(item => ({
     id="detail-lightbox"
     data-artworks={JSON.stringify(lightboxWorks)}
     data-current-index={currentIndex}
-    aria-label={lang === 'cs' ? 'Zvětšený obraz' : 'Enlarged artwork'}
+    aria-label={settings.artworkEnlarge}
   >
-    <button class="lightbox-close" id="detail-lightbox-close" aria-label={lang === 'cs' ? 'Zavřít' : 'Close'}>×</button>
+    <button class="lightbox-close" id="detail-lightbox-close" aria-label={settings.artworkClose}>×</button>
 
     {collectionWorks.length > 1 && (
       <>
         <button
           class="lightbox-prev"
           id="detail-lightbox-prev"
-          aria-label={lang === 'cs' ? 'Předchozí dílo' : 'Previous artwork'}
+          aria-label={settings.artworkPrevious}
         >‹</button>
         <button
           class="lightbox-next"
           id="detail-lightbox-next"
-          aria-label={lang === 'cs' ? 'Další dílo' : 'Next artwork'}
+          aria-label={settings.artworkNext}
         >›</button>
       </>
     )}

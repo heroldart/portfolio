@@ -69,10 +69,70 @@ const pages = defineCollection({
   })
 });
 
+
+const settings = defineCollection({
+  loader: glob({ base: './src/content/settings', pattern: '**/*.md' }),
+  schema: z.object({
+    language: z.enum(['en', 'cs']),
+    brandName: z.string().default(''),
+    brandDescriptor: z.string().default(''),
+    seoDescription: z.string().default(''),
+    navWorks: z.string().default(''),
+    navExhibitions: z.string().default(''),
+    navCuratorialProjects: z.string().default(''),
+    navAbout: z.string().default(''),
+    navContact: z.string().default(''),
+    navPrivacy: z.string().default(''),
+    menuOpen: z.string().default(''),
+    menuClose: z.string().default(''),
+    navLabel: z.string().default(''),
+    languageSwitchLabel: z.string().default(''),
+    footerCopyright: z.string().default(''),
+    footerAttribution: z.string().default(''),
+    homeEyebrow: z.string().default(''),
+    homeTitle: z.string().default(''),
+    homeIntro: z.string().default(''),
+    homeWorksHeading: z.string().default(''),
+    homeExhibitionsHeading: z.string().default(''),
+    homeCuratorialHeading: z.string().default(''),
+    homeWorksLink: z.string().default(''),
+    homeExhibitionsLink: z.string().default(''),
+    homeCuratorialLink: z.string().default(''),
+    worksEyebrow: z.string().default(''),
+    worksDescription: z.string().default(''),
+    worksEmpty: z.string().default(''),
+    themesEyebrow: z.string().default(''),
+    themesFilterLabel: z.string().default(''),
+    themesAllLabel: z.string().default(''),
+    themesEmpty: z.string().default(''),
+    themesBack: z.string().default(''),
+    exhibitionsEyebrow: z.string().default(''),
+    exhibitionsDescription: z.string().default(''),
+    exhibitionsEmpty: z.string().default(''),
+    exhibitionsViewLabel: z.string().default(''),
+    curatorialEyebrow: z.string().default(''),
+    curatorialDescription: z.string().default(''),
+    curatorialEmpty: z.string().default(''),
+    curatorialArtistsLabel: z.string().default(''),
+    curatorialWebsiteLabel: z.string().default(''),
+    curatorialBack: z.string().default(''),
+    artworkCategoryLabel: z.string().default(''),
+    artworkTechniqueLabel: z.string().default(''),
+    artworkDimensionsLabel: z.string().default(''),
+    artworkThemesLabel: z.string().default(''),
+    artworkBack: z.string().default(''),
+    artworkPrevious: z.string().default(''),
+    artworkNext: z.string().default(''),
+    artworkClose: z.string().default(''),
+    artworkEnlarge: z.string().default(''),
+  })
+});
+
 export const collections = {
   works,
   themes,
   exhibitions,
   curatorialProjects,
-  pages
+  pages,
+  settings
 };

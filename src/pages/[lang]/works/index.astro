@@ -2,7 +2,8 @@
 import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { labels, languages } from '../../../data/i18n';
+import { languages } from '../../../data/i18n';
+import { getSiteSettings } from '../../../utils/site-settings';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang!;
-const t = labels[lang as keyof typeof labels];
+const settings = await getSiteSettings(lang as 'en' | 'cs');
 
 const themes = await getCollection(
   'themes',
@@ -22,15 +23,11 @@ const themes = await getCollection(
 themes.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base lang={lang} title={t.works}>
+<Base lang={lang} title={settings.navWorks}>
   <section class="page-intro">
-    <p class="eyebrow">PORTFOLIO</p>
-    <h1>{t.works}</h1>
-    <p>
-      {lang === 'cs'
-        ? 'Tematické kolekce obrazů a výběr z tvorby.'
-        : 'Thematic collections and selected works.'}
-    </p>
+    <p class="eyebrow">{settings.worksEyebrow}</p>
+    <h1>{settings.navWorks}</h1>
+    <p>{settings.worksDescription}</p>
   </section>
 
   <section class="theme-grid">
@@ -53,14 +50,14 @@ themes.sort((a, b) => a.data.order - b.data.order);
 
         <div class="theme-card-info">
           <p class="eyebrow">
-            {lang === 'cs' ? 'TEMATICKÁ KOLEKCE' : 'THEMATIC COLLECTION'}
+            {settings.themesEyebrow}
           </p>
           <h2>{theme.data.title}</h2>
           {theme.data.description && (
             <p>{theme.data.description}</p>
           )}
           <span class="text-link">
-            {lang === 'cs' ? 'Prohlédnout kolekci' : 'Explore collection'} →
+            {settings.themesBack} →
           </span>
         </div>
       </a>
@@ -69,9 +66,7 @@ themes.sort((a, b) => a.data.order - b.data.order);
 
   {themes.length === 0 && (
     <p class="muted">
-      {lang === 'cs'
-        ? 'Tematické kolekce se zde brzy objeví.'
-        : 'Thematic collections will appear here soon.'}
+      {settings.worksEmpty}
     </p>
   )}
 </Base>

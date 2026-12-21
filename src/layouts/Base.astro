@@ -1,32 +1,26 @@
-
 ---
 import '../styles/global.css';
-import { labels, isLanguage } from '../data/i18n';
+import { isLanguage } from '../data/i18n';
+import { getSiteSettings } from '../utils/site-settings';
 
 const {
   lang = 'en',
-  title = 'Artist Name',
+  title,
   description,
   otherPath
 } = Astro.props;
 
 const locale = isLanguage(lang) ? lang : 'en';
-const t = labels[locale];
+const settings = await getSiteSettings(locale);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname;
 const other = locale === 'en' ? 'cs' : 'en';
 const translatedPath = otherPath ?? path.replace(`/${locale}/`, `/${other}/`);
 const url = (page: string) => `${base}/${locale}/${page}`;
-const curatorialLabel = locale === 'cs' ? 'Kurátorské projekty' : 'Curatorial Projects';
-
 const siteUrl = 'https://heroldart.github.io';
 const canonicalUrl = `${siteUrl}${path}`;
-const pageTitle = `${title} — Artist Name`;
-const pageDescription = description ?? (
-  locale === 'cs'
-    ? 'Portfolio výtvarného umělce — figurativní malba, výstavy a kurátorské projekty.'
-    : 'Artist portfolio featuring figurative paintings, exhibitions and curatorial projects.'
-);
+const pageTitle = `${title ?? settings.brandName} — ${settings.brandName}`;
+const pageDescription = description ?? settings.seoDescription;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -46,7 +40,7 @@ const pageDescription = description ?? (
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Artist Name" />
+    <meta property="og:site_name" content={settings.brandName} />
     <meta property="og:locale" content={locale === 'cs' ? 'cs_CZ' : 'en_US'} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,12 +49,16 @@ const pageDescription = description ?? (
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href={url('')}>ARTIST NAME<span>PAINTER</span></a>
+      <a class="wordmark" href={url('')}>
+        {settings.brandName}<span>{settings.brandDescriptor}</span>
+      </a>
 
       <button
         class="menu-toggle"
         type="button"
-        aria-label="Open menu"
+        aria-label={settings.menuOpen}
+        data-open-label={settings.menuOpen}
+        data-close-label={settings.menuClose}
         aria-expanded="false"
         aria-controls="main-navigation"
       >
@@ -69,15 +67,15 @@ const pageDescription = description ?? (
         <span></span>
       </button>
 
-      <nav id="main-navigation" aria-label="Main navigation">
-        <a href={url('works/')}>{t.works}</a>
-        <a href={url('exhibitions/')}>{t.exhibitions}</a>
-        <a href={url('curatorial-projects/')}>{curatorialLabel}</a>
-        <a href={url('about/')}>{t.about}</a>
-        <a href={url('contact/')}>{t.contact}</a>
+      <nav id="main-navigation" aria-label={settings.navLabel}>
+        <a href={url('works/')}>{settings.navWorks}</a>
+        <a href={url('exhibitions/')}>{settings.navExhibitions}</a>
+        <a href={url('curatorial-projects/')}>{settings.navCuratorialProjects}</a>
+        <a href={url('about/')}>{settings.navAbout}</a>
+        <a href={url('contact/')}>{settings.navContact}</a>
       </nav>
 
-      <a class="language" href={translatedPath} aria-label={`Switch language to ${other.toUpperCase()}`}>
+      <a class="language" href={translatedPath} aria-label={`${settings.languageSwitchLabel} ${other.toUpperCase()}`}>
         {other.toUpperCase()}
       </a>
     </header>
@@ -85,37 +83,35 @@ const pageDescription = description ?? (
     <main><slot /></main>
 
     <footer>
-      <span>© {new Date().getFullYear()} Artist Name</span>
-      <span>
-        {locale === 'cs'
-          ? 'Díla dalších umělců a fotografie z výstav zůstávají majetkem svých příslušných autorů.'
-          : 'Other artists’ works and exhibition photographs remain the property of their respective authors.'}
-      </span>
-      <a href={url('privacy/')}>{locale === 'cs' ? 'Ochrana osobních údajů' : 'Privacy Policy'}</a>
+      <span>© {new Date().getFullYear()} {settings.footerCopyright}</span>
+      <span>{settings.footerAttribution}</span>
+      <a href={url('privacy/')}>{settings.navPrivacy}</a>
     </footer>
-  
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const navigation = document.querySelector('#main-navigation');
 
-    if (menuButton && navigation) {
-      menuButton.addEventListener('click', () => {
-        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    <script>
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const navigation = document.querySelector<HTMLElement>('#main-navigation');
 
-        menuButton.setAttribute('aria-expanded', String(!isOpen));
-        menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
-        navigation.classList.toggle('is-open', !isOpen);
-      });
+      if (menuButton && navigation) {
+        const openLabel = menuButton.dataset.openLabel ?? 'Open menu';
+        const closeLabel = menuButton.dataset.closeLabel ?? 'Close menu';
 
-      navigation.addEventListener('click', (event) => {
-        if (event.target.closest('a')) {
-          menuButton.setAttribute('aria-expanded', 'false');
-          menuButton.setAttribute('aria-label', 'Open menu');
-          navigation.classList.remove('is-open');
-        }
-      });
-    }
-  </script>
+        menuButton.addEventListener('click', () => {
+          const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
 
+          menuButton.setAttribute('aria-expanded', String(!isOpen));
+          menuButton.setAttribute('aria-label', isOpen ? openLabel : closeLabel);
+          navigation.classList.toggle('is-open', !isOpen);
+        });
+
+        navigation.addEventListener('click', event => {
+          if ((event.target as HTMLElement).closest('a')) {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', openLabel);
+            navigation.classList.remove('is-open');
+          }
+        });
+      }
+    </script>
   </body>
 </html>

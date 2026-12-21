@@ -3,14 +3,15 @@
 import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { labels, languages } from '../../../data/i18n';
+import { languages } from '../../../data/i18n';
+import { getSiteSettings } from '../../../utils/site-settings';
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang!;
-const t = labels[lang as keyof typeof labels];
+const settings = await getSiteSettings(lang as 'en' | 'cs');
 const exhibitions = await getCollection(
   'exhibitions',
   e => e.data.language === lang
@@ -20,11 +21,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 ---
 
-<Base lang={lang} title={t.exhibitions}>
+<Base lang={lang} title={settings.navExhibitions}>
   <section class="page-intro">
-    <p class="eyebrow">ARCHIVE</p>
-    <h1>{t.exhibitions}</h1>
-    <p>{t.upcoming}</p>
+    <p class="eyebrow">{settings.exhibitionsEyebrow}</p>
+    <h1>{settings.navExhibitions}</h1>
+    <p>{settings.exhibitionsDescription}</p>
   </section>
 
   <section class="exhibition-list">
@@ -34,7 +35,7 @@ const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
       return (
         <article class="exhibition-row">
-          <a href={detailUrl} aria-label={`View ${ex.data.title}`}>
+          <a href={detailUrl} aria-label={`${settings.exhibitionsViewLabel} ${ex.data.title}`}>
             {ex.data.image && (
               <img
                 src={getImageSources(ex.data.image, base).src}
@@ -65,7 +66,7 @@ const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
     })}
 
     {exhibitions.length === 0 && (
-      <p class="muted">Add exhibitions in Pages CMS.</p>
+      <p class="muted">{settings.exhibitionsEmpty}</p>
     )}
   </section>
 </Base>

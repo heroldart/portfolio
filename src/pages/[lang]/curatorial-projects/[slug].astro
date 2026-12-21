@@ -3,6 +3,7 @@ import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { languages } from '../../../data/i18n';
+import { getSiteSettings } from '../../../utils/site-settings';
 
 export async function getStaticPaths() {
   const allProjects = await getCollection('curatorialProjects');
@@ -22,7 +23,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const lang = Astro.params.lang!;
-const isCzech = lang === 'cs';
+const settings = await getSiteSettings(lang as 'en' | 'cs');
 const other = lang === 'en' ? 'cs' : 'en';
 
 const allProjects = await getCollection('curatorialProjects');
@@ -50,7 +51,7 @@ const { Content } = await render(project);
   otherPath={otherPath}
 >
   <section class="page-intro">
-    <p class="eyebrow">ARCHIVE</p>
+    <p class="eyebrow">{settings.curatorialEyebrow}</p>
     <h1>{project.data.title}</h1>
     <p>
       {[project.data.venue, project.data.location]
@@ -93,7 +94,7 @@ const { Content } = await render(project);
       {project.data.artists && (
         <div class="project-artists">
           <p class="eyebrow">
-            {isCzech ? 'ZÚČASTNĚNÍ UMĚLCI' : 'PARTICIPATING ARTISTS'}
+            {settings.curatorialArtistsLabel}
           </p>
           <p>{project.data.artists}</p>
         </div>
@@ -110,14 +111,14 @@ const { Content } = await render(project);
             target="_blank"
             rel="noopener noreferrer"
           >
-            {isCzech ? 'Webové stránky projektu ↗' : 'Project website ↗'}
+            {settings.curatorialWebsiteLabel} ↗
           </a>
         </p>
       )}
 
       <p>
         <a href={url(`${lang}/curatorial-projects/`)}>
-          ← {isCzech ? 'Kurátorské projekty' : 'Curatorial Projects'}
+          ← {settings.curatorialBack}
         </a>
       </p>
     </div>

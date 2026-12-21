@@ -1,0 +1,306 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+i18n:
+  default: en
+  locales:
+    - code: en
+      label: English
+    - code: cs
+      label: Czech
+
+content:
+  - name: works
+    label: Paintings
+    type: collection
+    path: src/content/works
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, language, year, category, themes, featured]
+      sort: [year, title]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: title
+        label: Artwork title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: year
+        label: Year
+        type: number
+      - name: category
+        label: Practical subject
+        type: string
+      - name: themes
+        label: Conceptual themes
+        type: reference
+        options:
+          collection: themes
+          multiple: true
+          value: "{fields.themeKey}"
+          label: "{primary}"
+          search: "title,fields.themeKey"
+      - name: technique
+        label: Technique
+        type: string
+      - name: dimensions
+        label: Dimensions
+        type: string
+      - name: image
+        label: Artwork image
+        type: image
+        required: true
+      - name: featured
+        label: Featured artwork
+        type: boolean
+        default: false
+      - name: body
+        label: Description
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
+
+  - name: themes
+    label: Themes
+    type: collection
+    path: src/content/themes
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, language, themeKey, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Theme title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: themeKey
+        label: Shared theme identifier
+        type: string
+        required: true
+        description: Use the same identifier for both language versions, e.g. memory.
+      - name: description
+        label: Short introduction
+        type: text
+      - name: image
+        label: Cover image
+        type: image
+      - name: order
+        label: Display order
+        type: number
+        default: 0
+      - name: body
+        label: Longer introduction
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
+
+  - name: exhibitions
+    label: Exhibitions
+    type: collection
+    path: src/content/exhibitions
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, language, venue, location, startDate, endDate]
+      sort: [startDate, title]
+      default:
+        sort: startDate
+        order: desc
+    fields:
+      - name: title
+        label: Exhibition title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: venue
+        label: Gallery or venue
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: startDate
+        label: Start date
+        type: date
+      - name: endDate
+        label: End date
+        type: date
+      - name: image
+        label: Exhibition image
+        type: image
+      - name: promote
+        label: Promote on homepage
+        type: boolean
+        default: false
+        description: Keep this exhibition on the homepage regardless of its dates.
+      - name: body
+        label: Description
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
+
+  - name: curatorial-projects
+    label: Curatorial Projects
+    type: collection
+    path: src/content/curatorial-projects
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, language, venue, location, startDate, endDate]
+      sort: [startDate, title]
+      default:
+        sort: startDate
+        order: desc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: venue
+        label: Gallery or venue
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: startDate
+        label: Start date
+        type: date
+      - name: endDate
+        label: End date
+        type: date
+      - name: image
+        label: Main project image
+        type: image
+      - name: promote
+        label: Promote on homepage
+        type: boolean
+        default: false
+        description: Keep this project on the homepage regardless of its dates.
+      - name: artists
+        label: Participating artists
+        type: string
+      - name: website
+        label: Exhibition or institution website
+        type: string
+      - name: body
+        label: Curatorial concept and description
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
+
+  - name: pages
+    label: Website Pages
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.md"
+    view:
+      primary: page
+      fields: [page, title, language]
+    fields:
+      - name: page
+        label: Page
+        type: select
+        required: true
+        options:
+          values:
+            - name: about
+              label: About
+            - name: contact
+              label: Contact
+            - name: privacy
+              label: Privacy
+      - name: title
+        label: Page title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: description
+        label: SEO description
+        type: text
+      - name: eyebrow
+        label: Small heading above title
+        type: string
+      - name: body
+        label: Page content
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit

@@ -3,7 +3,8 @@
 import { getImageSources } from '../../../utils/images';
 import Base from '../../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { labels, languages } from '../../../data/i18n';
+import { languages } from '../../../data/i18n';
+import { getSiteSettings } from '../../../utils/site-settings';
 
 export async function getStaticPaths() {
   const allExhibitions = await getCollection('exhibitions');
@@ -24,7 +25,7 @@ export async function getStaticPaths() {
 const { exhibition } = Astro.props;
 const lang = Astro.params.lang!;
 const other = lang === 'en' ? 'cs' : 'en';
-const t = labels[lang as keyof typeof labels];
+const settings = await getSiteSettings(lang as 'en' | 'cs');
 
 const allExhibitions = await getCollection('exhibitions');
 
@@ -51,7 +52,7 @@ const { Content } = await render(exhibition);
   otherPath={otherPath}
 >
   <section class="page-intro">
-    <p class="eyebrow">ARCHIVE</p>
+    <p class="eyebrow">{settings.exhibitionsEyebrow}</p>
     <h1>{exhibition.data.title}</h1>
     <p>
       {[exhibition.data.venue, exhibition.data.location]
@@ -96,7 +97,7 @@ const { Content } = await render(exhibition);
       </div>
 
       <p>
-        <a href={url(`${lang}/exhibitions/`)}>← {t.exhibitions}</a>
+        <a href={url(`${lang}/exhibitions/`)}>← {settings.navExhibitions}</a>
       </p>
     </div>
   </section>
