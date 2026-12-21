@@ -1148,3 +1148,21 @@ footer a[href*="/privacy/"]:hover {
   box-shadow: none !important;
 }
 
+
+/* Style links entered through the CMS on the About page */
+.about-copy a {
+  display: inline-block;
+  margin-top: 26px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 8px;
+}
+
+.about-copy a:hover {
+  color: var(--accent);
+}
