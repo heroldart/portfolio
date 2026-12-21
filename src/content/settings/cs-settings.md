@@ -55,6 +55,5 @@ artworkPrevious: PŘEDCHOZÍ
 artworkNext: DALŠÍ
 artworkClose: Zavřít
 artworkEnlarge: Zvětšit obraz
----
-
 themesExploreLink: Prohlédnout kolekci
+---

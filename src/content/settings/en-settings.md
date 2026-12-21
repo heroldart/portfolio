@@ -55,6 +55,5 @@ artworkPrevious: PREVIOUS
 artworkNext: NEXT
 artworkClose: Close
 artworkEnlarge: Enlarge artwork
----
-
 themesExploreLink: Explore collection
+---
