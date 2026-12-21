@@ -1,4 +1,7 @@
 ---
+import { render } from 'astro:content';
+import { getImageSources } from '../utils/images';
+
 interface Props {
   entries: any[];
   lang: string;
@@ -10,6 +13,13 @@ interface Props {
 const { entries, lang, archiveType, page, totalPages } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
+
+const renderedEntries = await Promise.all(
+  entries.map(async entry => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  })
+);
 
 const years = entries
   .map(entry => entry.data.startDate?.getFullYear())
@@ -23,21 +33,6 @@ const pageUrl = (number: number) =>
   number === 1
     ? url(`${archivePath}/`)
     : url(`${archivePath}/page/${number}/`);
-
-const fullRange = oldestYear !== null && newestYear !== null
-  ? newestYear - oldestYear
-  : 0;
-
-const timelineStart = oldestYear;
-const timelineEnd = newestYear;
-
-const segmentLeft = fullRange > 0
-  ? ((oldestYear! - timelineStart!) / fullRange) * 100
-  : 0;
-
-const segmentWidth = fullRange > 0
-  ? Math.max(5, ((newestYear! - oldestYear!) / fullRange) * 100)
-  : 100;
 
 const previousLabel = lang === 'cs' ? 'Předchozí' : 'Previous';
 const nextLabel = lang === 'cs' ? 'Další' : 'Next';
@@ -53,34 +48,41 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
         <span>{newestYear}</span>
       </div>
       <div class="archive-timeline-track">
-        <span
-          class="archive-timeline-range"
-          style={`left:${segmentLeft}%;width:${segmentWidth}%`}
-        ></span>
+        <span class="archive-timeline-range"></span>
       </div>
       <p>
         {lang === 'cs' ? 'Tato strana pokrývá roky' : 'This page covers'}
         {' '}
-        <strong>{oldestYear === newestYear ? oldestYear : `${oldestYear}–${newestYear}`}</strong>
+        <strong>
+          {oldestYear === newestYear
+            ? oldestYear
+            : `${oldestYear}–${newestYear}`}
+        </strong>
       </p>
     </section>
 
     <section class="exhibition-list">
-      {entries.map(entry => {
+      {renderedEntries.map(({ entry, Content }) => {
         const slug = entry.id.replace(/^(en|cs)-/, '');
         const detailUrl = url(`${lang}/${archiveType}/${slug}/`);
+        const image = entry.data.image
+          ? getImageSources(entry.data.image, base)
+          : null;
 
         return (
           <article class="exhibition-row">
-            <a href={detailUrl} aria-label={`${lang === 'cs' ? 'Zobrazit' : 'View'} ${entry.data.title}`}>
-              {entry.data.image && (
+            {image && (
+              <a href={detailUrl} aria-label={`${lang === 'cs' ? 'Zobrazit' : 'View'} ${entry.data.title}`}>
                 <img
-                  src={entry.data.image}
+                  src={image.src}
+                  srcset={image.srcset}
+                  sizes={image.sizes}
                   alt={entry.data.title}
                   loading="lazy"
                 />
-              )}
-            </a>
+              </a>
+            )}
+
             <div>
               <p class="eyebrow">{entry.data.startDate?.getFullYear() ?? ''}</p>
               <h2><a href={detailUrl}>{entry.data.title}</a></h2>
@@ -89,7 +91,9 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
                   .filter(Boolean)
                   .join(' · ')}
               </p>
-              <p class="muted">{entry.body}</p>
+              <div class="prose">
+                <Content />
+              </div>
             </div>
           </article>
         );
