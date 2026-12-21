@@ -1166,3 +1166,29 @@ footer a[href*="/privacy/"]:hover {
 .about-copy a:hover {
   color: var(--accent);
 }
+
+
+/* Force CMS links on the About page to use the site's link styling */
+.about-copy a,
+.about-copy a:link,
+.about-copy a:visited,
+.about-copy a:hover,
+.about-copy a:active {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 8px;
+}
+
+.about-copy a {
+  display: inline-block;
+  margin-top: 26px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.about-copy a:hover {
+  color: var(--accent) !important;
+}
