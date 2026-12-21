@@ -6,6 +6,9 @@ location: City, Country
 startDate: 2025-05-01
 endDate: 2025-06-01
 image: /uploads/VanGogh-starry_night_ballance.jpg
+gallery:
+  - image: /uploads/Terrace.jpg
+    caption: Second image
 promote: true
 ---
 An exhibition exploring the relationship between **memory, identity and the human figure**.
