@@ -20,6 +20,37 @@ const showTimeline =
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
+const getStatus = (entry: any) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const start = entry.data.startDate
+    ? new Date(entry.data.startDate)
+    : null;
+  const end = entry.data.endDate
+    ? new Date(entry.data.endDate)
+    : null;
+
+  if (start) start.setHours(0, 0, 0, 0);
+  if (end) end.setHours(23, 59, 59, 999);
+
+  if (start && start > today) {
+    return lang === 'cs' ? 'Nadcházející' : 'Upcoming';
+  }
+
+  if (start && start <= today && (!end || end >= today)) {
+    return lang === 'cs' ? 'Právě probíhá' : 'Ongoing';
+  }
+
+  return '';
+};
+
+const getDateRange = (entry: any) => {
+  const start = entry.data.startDate ? formatDate(entry.data.startDate) : '';
+  const end = entry.data.endDate ? formatDate(entry.data.endDate) : '';
+  return [start, end].filter(Boolean).join(' – ');
+};
+
 const formatDate = (date: Date) =>
   date.toLocaleDateString(lang === 'cs' ? 'cs-CZ' : 'en-GB', {
     day: 'numeric',
@@ -141,6 +172,9 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
         const image = entry.data.image
           ? getImageSources(entry.data.image, base)
           : null;
+        const dateRange = getDateRange(entry);
+        const status = getStatus(entry);
+        const statusText = status ? ' · ' + status : '';
 
         return (
           <article class="exhibition-row">
@@ -159,13 +193,9 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
             <div>
               <p class="eyebrow">{entry.data.startDate?.getFullYear() ?? ''}</p>
               <h2><a href={detailUrl}>{entry.data.title}</a></h2>
-              {(entry.data.startDate || entry.data.endDate) && (
-                <p class="archive-dates">
-                  {entry.data.startDate ? formatDate(entry.data.startDate) : ''}
-                  {entry.data.startDate && entry.data.endDate ? ' – ' : ''}
-                  {entry.data.endDate ? formatDate(entry.data.endDate) : ''}
-                </p>
-              )}
+              <p class="archive-dates">
+                {dateRange}<span class="archive-status">{statusText}</span>
+              </p>
               <p>
                 {[entry.data.venue, entry.data.location]
                   .filter(Boolean)
@@ -247,3 +277,11 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
     window.addEventListener('resize', fitArchiveTimelineLabels);
   }
 </script>
+
+
+.archive-status {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
