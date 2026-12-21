@@ -3,7 +3,7 @@ page: contact
 title: Kontakt
 language: cs
 description: Kontaktujte autora ohledně dotazů a možností výstavní spolupráce.
-eyebrow: KONTAKT / 04
+eyebrow: KONTAKT
 ---
 
 Pro dotazy, nabídky výstav a další informace:

@@ -3,7 +3,7 @@ page: contact
 title: Contact
 language: en
 description: Contact the artist about enquiries and exhibition opportunities.
-eyebrow: CONTACT / 04
+eyebrow: CONTACT
 ---
 
 For enquiries, exhibition opportunities and further information:
