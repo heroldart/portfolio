@@ -28,7 +28,7 @@ const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
     <p>{settings.exhibitionsDescription}</p>
   </section>
   {entries.length > 0 ? (
-    <ArchiveList entries={entries} lang={lang} archiveType="exhibitions" page={1} totalPages={totalPages} />
+    <ArchiveList timelineVisibility={settings.timelineVisibility || 'multiple-pages'} entries={entries} lang={lang} archiveType="exhibitions" page={1} totalPages={totalPages} />
   ) : (
     <section class="exhibition-list"><p class="muted">{settings.exhibitionsEmpty}</p></section>
   )}

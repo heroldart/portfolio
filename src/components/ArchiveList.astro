@@ -8,9 +8,13 @@ interface Props {
   archiveType: 'exhibitions' | 'curatorial-projects';
   page: number;
   totalPages: number;
+  timelineVisibility: 'always' | 'multiple-pages' | 'never';
 }
 
-const { entries, lang, archiveType, page, totalPages } = Astro.props;
+const { entries, lang, archiveType, page, totalPages, timelineVisibility } = Astro.props;
+const showTimeline =
+  timelineVisibility === 'always' ||
+  (timelineVisibility === 'multiple-pages' && totalPages > 1);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
@@ -42,6 +46,7 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
 
 {entries.length > 0 && (
   <>
+    {showTimeline && (
     <section class="archive-timeline" aria-label={lang === 'cs' ? 'Časová osa archivu' : 'Archive timeline'}>
       <div class="archive-timeline-labels">
         <span>{oldestYear}</span>
@@ -60,6 +65,7 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
         </strong>
       </p>
     </section>
+    )}
 
     <section class="exhibition-list">
       {renderedEntries.map(({ entry, Content }) => {

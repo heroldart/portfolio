@@ -86,6 +86,7 @@ const settings = defineCollection({
     language: z.enum(['en', 'cs']),
     exhibitionsPerPage: z.number().int().min(1).default(10),
     curatorialProjectsPerPage: z.number().int().min(1).default(10),
+    timelineVisibility: z.enum(['always', 'multiple-pages', 'never']).default('multiple-pages'),
     brandName: z.string().default(''),
     brandDescriptor: z.string().default(''),
     seoDescription: z.string().default(''),

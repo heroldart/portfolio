@@ -42,5 +42,5 @@ const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
     <h1>{settings.navCuratorialProjects}</h1>
     <p>{settings.curatorialDescription}</p>
   </section>
-  <ArchiveList entries={entries} lang={lang} archiveType="curatorial-projects" page={page} totalPages={totalPages} />
+  <ArchiveList timelineVisibility={settings.timelineVisibility || 'multiple-pages'} entries={entries} lang={lang} archiveType="curatorial-projects" page={page} totalPages={totalPages} />
 </Base>
