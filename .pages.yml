@@ -739,9 +739,9 @@ content:
         default: multiple-pages
         options:
           values:
-            - name: always
+            - value: always
               label: Always
-            - name: multiple-pages
+            - value: multiple-pages
               label: Only with multiple pages
-            - name: never
+            - value: never
               label: Never
