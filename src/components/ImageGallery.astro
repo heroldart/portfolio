@@ -1,0 +1,176 @@
+---
+import { getImageSources } from '../utils/images';
+
+interface GalleryImage {
+  image: string;
+  caption?: string;
+}
+
+interface Props {
+  images: GalleryImage[];
+  base: string;
+  fallbackAlt: string;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  enlargeLabel: string;
+}
+
+const {
+  images,
+  base,
+  fallbackAlt,
+  closeLabel,
+  previousLabel,
+  nextLabel,
+  enlargeLabel
+} = Astro.props;
+
+const galleryItems = images.map(item => ({
+  image: getImageSources(item.image, base).large,
+  thumbnail: getImageSources(item.image, base).src,
+  srcset: getImageSources(item.image, base).srcset,
+  sizes: getImageSources(item.image, base).sizes,
+  caption: item.caption ?? '',
+  alt: item.caption || fallbackAlt
+}));
+---
+
+{galleryItems.length > 0 && (
+  <section class="additional-gallery" aria-label={enlargeLabel}>
+    <div class="additional-gallery-grid">
+      {galleryItems.map((item, index) => (
+        <figure class="additional-gallery-item">
+          <button
+            type="button"
+            class="additional-gallery-trigger"
+            data-gallery-index={index}
+            aria-label={`${enlargeLabel}: ${item.alt}`}
+          >
+            <img
+              src={item.thumbnail}
+              srcset={item.srcset}
+              sizes={item.sizes}
+              alt={item.alt}
+              loading="lazy"
+            />
+          </button>
+          {item.caption && <figcaption>{item.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+
+    <dialog
+      class="lightbox additional-gallery-lightbox"
+      data-gallery={JSON.stringify(galleryItems)}
+      aria-label={enlargeLabel}
+    >
+      <button
+        type="button"
+        class="lightbox-close"
+        data-gallery-close
+        aria-label={closeLabel}
+      >×</button>
+
+      {galleryItems.length > 1 && (
+        <>
+          <button
+            type="button"
+            class="lightbox-prev"
+            data-gallery-prev
+            aria-label={previousLabel}
+          >‹</button>
+          <button
+            type="button"
+            class="lightbox-next"
+            data-gallery-next
+            aria-label={nextLabel}
+          >›</button>
+        </>
+      )}
+
+      <div class="lightbox-content">
+        <img data-gallery-image src={galleryItems[0].image} alt={galleryItems[0].alt} />
+        <div class="lightbox-caption">
+          <div>
+            <p data-gallery-caption>{galleryItems[0].caption}</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('.additional-gallery-lightbox').forEach(dialog => {
+    const items = JSON.parse(dialog.dataset.gallery || '[]');
+    const image = dialog.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const caption = dialog.querySelector<HTMLElement>('[data-gallery-caption]');
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-close]');
+    const previousButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const nextButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    const triggers = document.querySelectorAll<HTMLButtonElement>('.additional-gallery-trigger');
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    function showImage(index: number) {
+      if (!items.length || index < 0 || index >= items.length) return;
+
+      currentIndex = index;
+      const item = items[currentIndex];
+
+      if (image) {
+        image.src = item.image;
+        image.alt = item.alt;
+      }
+
+      if (caption) {
+        caption.textContent = item.caption;
+        caption.hidden = !item.caption;
+      }
+
+      if (previousButton) previousButton.disabled = currentIndex === 0;
+      if (nextButton) nextButton.disabled = currentIndex === items.length - 1;
+    }
+
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        currentIndex = Number(trigger.dataset.galleryIndex || 0);
+        showImage(currentIndex);
+        dialog.showModal();
+        closeButton?.focus();
+      });
+    });
+
+    closeButton?.addEventListener('click', () => dialog.close());
+    previousButton?.addEventListener('click', () => showImage(currentIndex - 1));
+    nextButton?.addEventListener('click', () => showImage(currentIndex + 1));
+
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+    });
+
+    dialog.addEventListener('touchstart', event => {
+      const touch = event.changedTouches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, { passive: true });
+
+    dialog.addEventListener('touchend', event => {
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+      showImage(currentIndex + (deltaX < 0 ? 1 : -1));
+    }, { passive: true });
+  });
+</script>

@@ -1,6 +1,7 @@
 
 ---
 import { getImageSources } from '../../../utils/images';
+import ImageGallery from '../../../components/ImageGallery.astro';
 import Base from '../../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { languages } from '../../../data/i18n';
@@ -101,4 +102,14 @@ const { Content } = await render(exhibition);
       </p>
     </div>
   </section>
+
+  <ImageGallery
+    images={exhibition.data.gallery}
+    base={base}
+    fallbackAlt={exhibition.data.title}
+    closeLabel={settings.artworkClose}
+    previousLabel={settings.artworkPrevious}
+    nextLabel={settings.artworkNext}
+    enlargeLabel={settings.artworkEnlarge}
+  />
 </Base>
