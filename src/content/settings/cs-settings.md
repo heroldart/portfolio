@@ -2,7 +2,6 @@
 language: cs
 exhibitionsPerPage: 10
 curatorialProjectsPerPage: 10
-timelineVisibility: multiple-pages
 brandName: ARTIST NAME
 brandDescriptor: MALÍŘ
 seoDescription: >-
@@ -59,4 +58,5 @@ artworkNext: DALŠÍ
 artworkClose: Zavřít
 artworkEnlarge: Zvětšit obraz
 themesExploreLink: Prohlédnout kolekci
+timelineVisibility: always
 ---
