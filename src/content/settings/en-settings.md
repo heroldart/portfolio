@@ -20,7 +20,7 @@ footerAttribution: >-
   Other artists’ works and exhibition photographs remain the property of their
   respective authors.
 homeEyebrow: ARTIST PORTFOLIO
-homeTitle: Painting, stories and ideas.
+homeTitle: Painting the human experience.
 homeIntro: A selection of figurative paintings, studies and exhibitions.
 homeWorksHeading: Selected works
 homeExhibitionsHeading: Exhibitions
