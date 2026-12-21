@@ -1475,3 +1475,84 @@ footer a[href*="/privacy/"]:hover {
     order: 3;
   }
 }
+
+
+/* Archive timeline: all years, responsive labels and current-page highlight */
+.archive-timeline {
+  position: relative;
+  padding-top: 25px;
+}
+
+.archive-timeline-years {
+  position: relative;
+  height: 18px;
+  margin: 0;
+}
+
+.archive-timeline-year {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.archive-timeline-year:first-child {
+  transform: none;
+}
+
+.archive-timeline-year:last-child {
+  transform: translateX(-100%);
+}
+
+.archive-timeline-year[hidden] {
+  display: none;
+}
+
+.archive-timeline-track {
+  position: relative;
+  height: 2px;
+  margin: 9px 0 12px;
+  background: var(--line);
+}
+
+.archive-timeline-range {
+  position: absolute;
+  top: -2px;
+  height: 6px;
+  min-width: 5px;
+  background: var(--accent);
+}
+
+.archive-timeline-tick {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 8px;
+  background: var(--muted);
+  opacity: .65;
+}
+
+.archive-timeline > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.archive-timeline strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .archive-timeline {
+    padding-top: 22px;
+  }
+
+  .archive-timeline-year {
+    font-size: 10px;
+  }
+}

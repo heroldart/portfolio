@@ -33,6 +33,8 @@ const sortedEntries = allEntries.sort((a, b) =>
   (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0)
 );
 
+const allYears = [...new Set(sortedEntries.map(entry => entry.data.startDate?.getFullYear()).filter((year): year is number => typeof year === 'number'))].sort((a, b) => a - b);
+
 const entries = sortedEntries.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
 ---
@@ -42,5 +44,5 @@ const totalPages = Math.ceil(sortedEntries.length / PAGE_SIZE);
     <h1>{settings.navExhibitions}</h1>
     <p>{settings.exhibitionsDescription}</p>
   </section>
-  <ArchiveList timelineVisibility={settings.timelineVisibility || 'multiple-pages'} entries={entries} lang={lang} archiveType="exhibitions" page={page} totalPages={totalPages} />
+  <ArchiveList allYears={allYears} timelineVisibility={settings.timelineVisibility || 'multiple-pages'} entries={entries} lang={lang} archiveType="exhibitions" page={page} totalPages={totalPages} />
 </Base>

@@ -4,6 +4,7 @@ import { getImageSources } from '../utils/images';
 
 interface Props {
   entries: any[];
+  allYears: number[];
   lang: string;
   archiveType: 'exhibitions' | 'curatorial-projects';
   page: number;
@@ -11,10 +12,12 @@ interface Props {
   timelineVisibility: 'always' | 'multiple-pages' | 'never';
 }
 
-const { entries, lang, archiveType, page, totalPages, timelineVisibility } = Astro.props;
+const { entries, allYears, lang, archiveType, page, totalPages, timelineVisibility } = Astro.props;
+
 const showTimeline =
   timelineVisibility === 'always' ||
   (timelineVisibility === 'multiple-pages' && totalPages > 1);
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
@@ -25,12 +28,25 @@ const renderedEntries = await Promise.all(
   })
 );
 
-const years = entries
+const years = [...new Set(allYears)].sort((a, b) => a - b);
+const pageYears = entries
   .map(entry => entry.data.startDate?.getFullYear())
   .filter((year): year is number => typeof year === 'number');
 
-const oldestYear = years.length ? Math.min(...years) : null;
-const newestYear = years.length ? Math.max(...years) : null;
+const oldestYear = years[0] ?? null;
+const newestYear = years[years.length - 1] ?? null;
+const pageOldestYear = pageYears.length ? Math.min(...pageYears) : null;
+const pageNewestYear = pageYears.length ? Math.max(...pageYears) : null;
+
+const yearPosition = (year: number) =>
+  oldestYear === newestYear
+    ? 0
+    : ((year - oldestYear!) / (newestYear! - oldestYear!)) * 100;
+
+const highlightStart =
+  pageOldestYear !== null ? yearPosition(pageOldestYear) : 0;
+const highlightEnd =
+  pageNewestYear !== null ? yearPosition(pageNewestYear) : 0;
 
 const archivePath = `${lang}/${archiveType}`;
 const pageUrl = (number: number) =>
@@ -46,25 +62,48 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
 
 {entries.length > 0 && (
   <>
-    {showTimeline && (
-    <section class="archive-timeline" aria-label={lang === 'cs' ? 'Časová osa archivu' : 'Archive timeline'}>
-      <div class="archive-timeline-labels">
-        <span>{oldestYear}</span>
-        <span>{newestYear}</span>
-      </div>
-      <div class="archive-timeline-track">
-        <span class="archive-timeline-range"></span>
-      </div>
-      <p>
-        {lang === 'cs' ? 'Tato strana pokrývá roky' : 'This page covers'}
-        {' '}
-        <strong>
-          {oldestYear === newestYear
-            ? oldestYear
-            : `${oldestYear}–${newestYear}`}
-        </strong>
-      </p>
-    </section>
+    {showTimeline && years.length > 0 && (
+      <section
+        class="archive-timeline"
+        aria-label={lang === 'cs' ? 'Časová osa archivu' : 'Archive timeline'}
+      >
+        <div class="archive-timeline-years">
+          {years.map(year => (
+            <span
+              class="archive-timeline-year"
+              data-year={year}
+              style={`left: ${yearPosition(year)}%`}
+            >
+              {year}
+            </span>
+          ))}
+        </div>
+
+        <div class="archive-timeline-track">
+          <span
+            class="archive-timeline-range"
+            style={`left: ${highlightStart}%; width: ${Math.max(0, highlightEnd - highlightStart)}%`}
+          ></span>
+          {years.map(year => (
+            <span
+              class="archive-timeline-tick"
+              style={`left: ${yearPosition(year)}%`}
+            ></span>
+          ))}
+        </div>
+
+        <p>
+          {lang === 'cs' ? 'Tato strana pokrývá roky' : 'This page covers'}
+          {' '}
+          <strong>
+            {pageOldestYear === null
+              ? '—'
+              : pageOldestYear === pageNewestYear
+                ? pageOldestYear
+                : `${pageOldestYear}–${pageNewestYear}`}
+          </strong>
+        </p>
+      </section>
     )}
 
     <section class="exhibition-list">
@@ -133,3 +172,47 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
     )}
   </>
 )}
+
+<script>
+  function fitArchiveTimelineLabels() {
+    document.querySelectorAll<HTMLElement>('.archive-timeline').forEach(timeline => {
+      const years = Array.from(
+        timeline.querySelectorAll<HTMLElement>('.archive-timeline-year')
+      );
+
+      if (!years.length) return;
+
+      const width = timeline.querySelector('.archive-timeline-track')?.clientWidth ?? 0;
+      const maxLabels = Math.max(2, Math.floor(width / 52));
+
+      years.forEach(year => {
+        year.hidden = false;
+      });
+
+      if (years.length <= maxLabels) return;
+
+      const visibleIndexes = new Set<number>([0, years.length - 1]);
+
+      for (let i = 1; i < maxLabels - 1; i++) {
+        visibleIndexes.add(
+          Math.round((i * (years.length - 1)) / (maxLabels - 1))
+        );
+      }
+
+      years.forEach((year, index) => {
+        year.hidden = !visibleIndexes.has(index);
+      });
+    });
+  }
+
+  fitArchiveTimelineLabels();
+
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(fitArchiveTimelineLabels);
+    document.querySelectorAll('.archive-timeline').forEach(timeline => {
+      observer.observe(timeline);
+    });
+  } else {
+    window.addEventListener('resize', fitArchiveTimelineLabels);
+  }
+</script>
