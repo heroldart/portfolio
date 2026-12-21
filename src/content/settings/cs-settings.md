@@ -20,7 +20,7 @@ footerAttribution: >-
   Díla dalších umělců a fotografie z výstav zůstávají majetkem svých příslušných
   autorů.
 homeEyebrow: PORTFOLIO UMĚLCE
-homeTitle: Malba lidské zkušenosti!
+homeTitle: Malba lidské zkušenosti.
 homeIntro: Výběr figurativních obrazů, studií a výstav.
 homeWorksHeading: Výběr z tvorby
 homeExhibitionsHeading: Výstavy
