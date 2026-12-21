@@ -2,7 +2,6 @@
 language: en
 exhibitionsPerPage: 10
 curatorialProjectsPerPage: 10
-timelineVisibility: multiple-pages
 brandName: ARTIST NAME
 brandDescriptor: PAINTER
 seoDescription: >-
@@ -59,4 +58,5 @@ artworkNext: NEXT
 artworkClose: Close
 artworkEnlarge: Enlarge artwork
 themesExploreLink: Explore collection
+timelineVisibility: always
 ---
