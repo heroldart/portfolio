@@ -109,21 +109,13 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
           ))}
         </div>
 
-        <p>
-          {lang === 'cs' ? 'Tato strana pokrývá roky' : 'This page covers'}
-          {' '}
-          <strong>
-            {pageOldestYear === null
-              ? '—'
-              : pageOldestYear === pageNewestYear
-                ? pageOldestYear
-                : `${pageOldestYear}–${pageNewestYear}`}
-          </strong>
-        </p>
       </section>
     )}
 
-    <section class="exhibition-list">
+    <section
+      class="exhibition-list"
+      class:list={{ 'has-timeline': showTimeline && years.length > 0 }}
+    >
       {renderedEntries.map(({ entry, Content }) => {
         const slug = entry.id.replace(/^(en|cs)-/, '');
         const detailUrl = url(`${lang}/${archiveType}/${slug}/`);
@@ -179,8 +171,6 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
             </a>
           ))}
         </div>
-
-        <span class="archive-page-count">{pageLabel} {page} {ofLabel} {totalPages}</span>
 
         {page < totalPages ? (
           <a href={pageUrl(page + 1)}>{nextLabel}</a>

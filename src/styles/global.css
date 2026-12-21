@@ -1556,3 +1556,9 @@ footer a[href*="/privacy/"]:hover {
     font-size: 10px;
   }
 }
+\n
+/* No divider between the timeline and the first archive entry */
+.exhibition-list.has-timeline .exhibition-row:first-child {
+  border-top: 0;
+  border-block-start: 0;
+}
