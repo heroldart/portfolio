@@ -1572,3 +1572,22 @@ footer a[href*="/privacy/"]:hover {
   color: var(--ink);
   cursor: default;
 }
+
+/* Keep all pagination numbers vertically aligned */
+.archive-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.archive-page-numbers a,
+.archive-page-numbers .active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.archive-page-numbers .active {
+  font-size: 1.3em;
+}
