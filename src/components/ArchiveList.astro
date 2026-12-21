@@ -89,7 +89,9 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
               data-year={year}
               style={`left: ${yearPosition(year)}%`}
             >
-              {year === timelineEndYear ? 'Now' : year}
+              {year === timelineEndYear
+                ? (lang === 'cs' ? 'Dnes' : 'Now')
+                : year}
             </span>
           ))}
         </div>
