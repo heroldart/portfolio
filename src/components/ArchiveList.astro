@@ -65,14 +65,14 @@ const adjacentNewerYear = newerYears.length
 
 const highlightStart =
   page === 1
-    ? (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0)
+    ? 0
     : (adjacentNewerYear !== null
         ? yearPosition(adjacentNewerYear)
         : (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0));
 
 const highlightEnd =
   page === 1
-    ? 0
+    ? (pageNewestYear !== null ? yearPosition(pageNewestYear) : 0)
     : (pageOldestYear !== null ? yearPosition(pageOldestYear) : 0);
 
 const highlightWidth = Math.max(0, highlightEnd - highlightStart);
