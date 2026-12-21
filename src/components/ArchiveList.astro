@@ -20,6 +20,13 @@ const showTimeline =
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
+const formatDate = (date: Date) =>
+  date.toLocaleDateString(lang === 'cs' ? 'cs-CZ' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
 
 
 const archiveYears = [...new Set(allYears)].sort((a, b) => a - b);
@@ -152,6 +159,13 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
             <div>
               <p class="eyebrow">{entry.data.startDate?.getFullYear() ?? ''}</p>
               <h2><a href={detailUrl}>{entry.data.title}</a></h2>
+              {(entry.data.startDate || entry.data.endDate) && (
+                <p class="archive-dates">
+                  {entry.data.startDate ? formatDate(entry.data.startDate) : ''}
+                  {entry.data.startDate && entry.data.endDate ? ' – ' : ''}
+                  {entry.data.endDate ? formatDate(entry.data.endDate) : ''}
+                </p>
+              )}
               <p>
                 {[entry.data.venue, entry.data.location]
                   .filter(Boolean)
