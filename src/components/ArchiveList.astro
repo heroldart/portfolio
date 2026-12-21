@@ -33,9 +33,7 @@ const pageYears = entries
   .map(entry => entry.data.startDate?.getFullYear())
   .filter((year): year is number => typeof year === 'number');
 
-const oldestYear = archiveYears.length
-  ? archiveYears[0] - 1
-  : null;
+const oldestYear = archiveYears[0] ?? null;
 const newestArchiveYear = archiveYears[archiveYears.length - 1] ?? null;
 const currentYear = new Date().getFullYear();
 const timelineEndYear = Math.max(currentYear, newestArchiveYear ?? currentYear);
