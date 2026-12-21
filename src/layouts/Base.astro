@@ -86,7 +86,11 @@ const pageDescription = description ?? (
 
     <footer>
       <span>© {new Date().getFullYear()} Artist Name</span>
-      <span>All works © the artist</span>
+      <span>
+        {locale === 'cs'
+          ? 'Díla dalších umělců a fotografie z výstav zůstávají majetkem svých příslušných autorů.'
+          : 'Other artists’ works and exhibition photographs remain the property of their respective authors.'}
+      </span>
       <a href={url('privacy/')}>{locale === 'cs' ? 'Ochrana osobních údajů' : 'Privacy Policy'}</a>
     </footer>
   
