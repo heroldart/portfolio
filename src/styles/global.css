@@ -1345,3 +1345,29 @@ footer a[href*="/privacy/"]:hover {
   transform: rotate(-45deg);
   transform-origin: center;
 }
+
+/* Consistent exhibition overview typography */
+.exhibition-row h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.exhibition-row p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .exhibition-row h2 {
+    font-size: 28px;
+  }
+
+  .exhibition-row p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
