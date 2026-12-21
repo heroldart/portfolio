@@ -173,6 +173,9 @@ content:
       - name: image
         label: Exhibition image
         type: image
+      - name: imageCaption
+        label: Main image caption
+        type: text
       - name: gallery
         label: Gallery images
         type: object
@@ -246,6 +249,9 @@ content:
       - name: image
         label: Main project image
         type: image
+      - name: imageCaption
+        label: Main image caption
+        type: text
       - name: gallery
         label: Gallery images
         type: object

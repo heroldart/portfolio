@@ -79,6 +79,9 @@ const { Content } = await render(exhibition);
           />
         </button>
       )}
+      { exhibition.data.imageCaption && (
+        <p class="detail-image-caption">{exhibition.data.imageCaption}</p>
+      )}
     </div>
 
     <div class="detail-info">
@@ -113,6 +116,7 @@ const { Content } = await render(exhibition);
   <ImageGallery
     images={exhibition.data.gallery}
     coverImage={exhibition.data.image}
+    coverCaption={exhibition.data.imageCaption}
     base={base}
     fallbackAlt={exhibition.data.title}
     closeLabel={settings.artworkClose}

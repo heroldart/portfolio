@@ -78,6 +78,9 @@ const { Content } = await render(project);
           />
         </button>
       )}
+      { project.data.imageCaption && (
+        <p class="detail-image-caption">{project.data.imageCaption}</p>
+      )}
     </div>
 
     <div class="detail-info">
@@ -135,6 +138,7 @@ const { Content } = await render(project);
   <ImageGallery
     images={project.data.gallery}
     coverImage={project.data.image}
+    coverCaption={project.data.imageCaption}
     base={base}
     fallbackAlt={project.data.title}
     closeLabel={settings.artworkClose}

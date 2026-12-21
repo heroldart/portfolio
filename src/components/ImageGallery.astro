@@ -22,6 +22,7 @@ const {
   base,
   fallbackAlt,
   coverImage,
+  coverCaption,
   closeLabel,
   previousLabel,
   nextLabel,
@@ -31,7 +32,7 @@ const {
 const cover = coverImage
   ? {
       image: getImageSources(coverImage, base).large,
-      caption: fallbackAlt,
+      caption: coverCaption ?? '',
       alt: fallbackAlt
     }
   : null;

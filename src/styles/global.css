@@ -1303,3 +1303,45 @@ footer a[href*="/privacy/"]:hover {
     gap: 25px;
   }
 }
+
+
+/* Captions for exhibition and curatorial project cover images */
+.detail-image-caption {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Consistent diagonal arrow, independent of device font rendering */
+.text-link .link-arrow {
+  display: inline-block;
+  position: relative;
+  width: 13px;
+  height: 13px;
+  margin-left: 14px;
+  vertical-align: -1px;
+  font-size: 0;
+}
+
+.text-link .link-arrow::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.text-link .link-arrow::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 1px;
+  width: 11px;
+  border-top: 1px solid currentColor;
+  transform: rotate(-45deg);
+  transform-origin: center;
+}
