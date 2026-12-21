@@ -65,12 +65,19 @@ const { Content } = await render(exhibition);
   <section class="detail-layout">
     <div class="detail-image">
       {exhibition.data.image && (
-        <img
-          src={getImageSources(exhibition.data.image, base).src}
-          srcset={getImageSources(exhibition.data.image, base).srcset}
-          sizes={getImageSources(exhibition.data.image, base).sizes}
-          alt={exhibition.data.title}
-        />
+        <button
+          type="button"
+          class="detail-lightbox-trigger"
+          data-gallery-index="0"
+          aria-label={`${settings.artworkEnlarge}: ${exhibition.data.title}`}
+        >
+          <img
+            src={getImageSources(exhibition.data.image, base).src}
+            srcset={getImageSources(exhibition.data.image, base).srcset}
+            sizes={getImageSources(exhibition.data.image, base).sizes}
+            alt={exhibition.data.title}
+          />
+        </button>
       )}
     </div>
 
@@ -105,6 +112,7 @@ const { Content } = await render(exhibition);
 
   <ImageGallery
     images={exhibition.data.gallery}
+    coverImage={exhibition.data.image}
     base={base}
     fallbackAlt={exhibition.data.title}
     closeLabel={settings.artworkClose}

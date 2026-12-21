@@ -10,6 +10,7 @@ interface Props {
   images: GalleryImage[];
   base: string;
   fallbackAlt: string;
+  coverImage?: string;
   closeLabel: string;
   previousLabel: string;
   nextLabel: string;
@@ -20,31 +21,52 @@ const {
   images,
   base,
   fallbackAlt,
+  coverImage,
   closeLabel,
   previousLabel,
   nextLabel,
   enlargeLabel
 } = Astro.props;
 
-const galleryItems = images.map(item => ({
-  image: getImageSources(item.image, base).large,
-  thumbnail: getImageSources(item.image, base).src,
-  srcset: getImageSources(item.image, base).srcset,
-  sizes: getImageSources(item.image, base).sizes,
-  caption: item.caption ?? '',
-  alt: item.caption || fallbackAlt
-}));
+const cover = coverImage
+  ? {
+      image: getImageSources(coverImage, base).large,
+      caption: fallbackAlt,
+      alt: fallbackAlt
+    }
+  : null;
+
+const galleryItems = [
+  ...(cover ? [cover] : []),
+  ...images.map(item => ({
+    image: getImageSources(item.image, base).large,
+    caption: item.caption ?? '',
+    alt: item.caption || fallbackAlt
+  }))
+];
+
+const thumbnails = images.map((item, index) => {
+  const sources = getImageSources(item.image, base);
+  return {
+    ...item,
+    thumbnail: sources.src,
+    srcset: sources.srcset,
+    sizes: sources.sizes,
+    index: index + (cover ? 1 : 0),
+    alt: item.caption || fallbackAlt
+  };
+});
 ---
 
-{galleryItems.length > 0 && (
+{thumbnails.length > 0 && (
   <section class="additional-gallery" aria-label={enlargeLabel}>
     <div class="additional-gallery-grid">
-      {galleryItems.map((item, index) => (
+      {thumbnails.map(item => (
         <figure class="additional-gallery-item">
           <button
             type="button"
             class="additional-gallery-trigger"
-            data-gallery-index={index}
+            data-gallery-index={item.index}
             aria-label={`${enlargeLabel}: ${item.alt}`}
           >
             <img
@@ -59,46 +81,38 @@ const galleryItems = images.map(item => ({
         </figure>
       ))}
     </div>
+  </section>
+)}
 
-    <dialog
-      class="lightbox additional-gallery-lightbox"
-      data-gallery={JSON.stringify(galleryItems)}
-      aria-label={enlargeLabel}
-    >
-      <button
-        type="button"
-        class="lightbox-close"
-        data-gallery-close
-        aria-label={closeLabel}
-      >×</button>
+{galleryItems.length > 0 && (
+  <dialog
+    class="lightbox additional-gallery-lightbox"
+    data-gallery={JSON.stringify(galleryItems)}
+    aria-label={enlargeLabel}
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      data-gallery-close
+      aria-label={closeLabel}
+    >×</button>
 
-      {galleryItems.length > 1 && (
-        <>
-          <button
-            type="button"
-            class="lightbox-prev"
-            data-gallery-prev
-            aria-label={previousLabel}
-          >‹</button>
-          <button
-            type="button"
-            class="lightbox-next"
-            data-gallery-next
-            aria-label={nextLabel}
-          >›</button>
-        </>
-      )}
+    {galleryItems.length > 1 && (
+      <>
+        <button type="button" class="lightbox-prev" data-gallery-prev aria-label={previousLabel}>‹</button>
+        <button type="button" class="lightbox-next" data-gallery-next aria-label={nextLabel}>›</button>
+      </>
+    )}
 
-      <div class="lightbox-content">
-        <img data-gallery-image src={galleryItems[0].image} alt={galleryItems[0].alt} />
-        <div class="lightbox-caption">
-          <div>
-            <p data-gallery-caption>{galleryItems[0].caption}</p>
-          </div>
+    <div class="lightbox-content">
+      <img data-gallery-image src={galleryItems[0].image} alt={galleryItems[0].alt} />
+      <div class="lightbox-caption">
+        <div>
+          <p data-gallery-caption>{galleryItems[0].caption}</p>
         </div>
       </div>
-    </dialog>
-  </section>
+    </div>
+  </dialog>
 )}
 
 <script>
@@ -109,7 +123,7 @@ const galleryItems = images.map(item => ({
     const closeButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-close]');
     const previousButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-prev]');
     const nextButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-next]');
-    const triggers = document.querySelectorAll<HTMLButtonElement>('.additional-gallery-trigger');
+    const triggers = document.querySelectorAll<HTMLButtonElement>('[data-gallery-index]');
 
     let currentIndex = 0;
     let touchStartX = 0;
@@ -137,8 +151,7 @@ const galleryItems = images.map(item => ({
 
     triggers.forEach(trigger => {
       trigger.addEventListener('click', () => {
-        currentIndex = Number(trigger.dataset.galleryIndex || 0);
-        showImage(currentIndex);
+        showImage(Number(trigger.dataset.galleryIndex || 0));
         dialog.showModal();
         closeButton?.focus();
       });
@@ -169,7 +182,6 @@ const galleryItems = images.map(item => ({
       const deltaY = touch.clientY - touchStartY;
 
       if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) return;
-
       showImage(currentIndex + (deltaX < 0 ? 1 : -1));
     }, { passive: true });
   });
