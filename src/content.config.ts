@@ -58,9 +58,21 @@ const curatorialProjects = defineCollection({
   })
 });
 
+const pages = defineCollection({
+  loader: glob({ base: './src/content/pages', pattern: '**/*.md' }),
+  schema: z.object({
+    page: z.enum(['about', 'contact', 'privacy']),
+    title: z.string(),
+    language: z.enum(['en', 'cs']),
+    description: z.string().optional(),
+    eyebrow: z.string().optional(),
+  })
+});
+
 export const collections = {
   works,
   themes,
   exhibitions,
-  curatorialProjects
+  curatorialProjects,
+  pages
 };

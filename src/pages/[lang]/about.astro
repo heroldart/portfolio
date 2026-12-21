@@ -1,7 +1,29 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { labels, languages } from '../../data/i18n';
-export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
-const lang = Astro.params.lang!; const t = labels[lang as keyof typeof labels];
+import { languages } from '../../data/i18n';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+  return languages.map(lang => {
+    const page = entries.find(entry =>
+      entry.data.page === 'about' && entry.data.language === lang
+    );
+    if (!page) throw new Error('Missing about page content for ' + lang);
+    return { params: { lang }, props: { page } };
+  });
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const lang = page.data.language;
 ---
-<Base lang={lang} title={t.about}><section class="page-intro"><p class="eyebrow">ABOUT / 03</p><h1>{t.about}</h1><p class="about-copy">{t.aboutText}</p></section></Base>
+<Base lang={lang} title={page.data.title} description={page.data.description}>
+  <section class="page-intro">
+    <p class="eyebrow">{page.data.eyebrow}</p>
+    <h1>{page.data.title}</h1>
+    <div class="about-copy">
+      <Content />
+    </div>
+  </section>
+</Base>

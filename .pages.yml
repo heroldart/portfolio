@@ -252,3 +252,55 @@ content:
         position: prefix
         separator: "-"
         default: explicit
+
+  - name: pages
+    label: Website Pages
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.md"
+    view:
+      primary: page
+      fields: [page, title, language]
+    fields:
+      - name: page
+        label: Page
+        type: select
+        required: true
+        options:
+          values:
+            - name: about
+              label: About
+            - name: contact
+              label: Contact
+            - name: privacy
+              label: Privacy
+      - name: title
+        label: Page title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - name: en
+              label: English
+            - name: cs
+              label: Czech
+      - name: description
+        label: SEO description
+        type: text
+      - name: eyebrow
+        label: Small heading above title
+        type: string
+      - name: body
+        label: Page content
+        type: rich-text
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: prefix
+        separator: "-"
+        default: explicit
