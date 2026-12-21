@@ -125,6 +125,7 @@ const settings = defineCollection({
     artworkNext: z.string().default(''),
     artworkClose: z.string().default(''),
     artworkEnlarge: z.string().default(''),
+    themesExploreLink: z.string().default(''),
   })
 });
 

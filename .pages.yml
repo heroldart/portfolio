@@ -597,6 +597,12 @@ content:
 
         type: text
 
+      - name: themesExploreLink
+
+        label: Explore collection link
+
+        type: text
+
     i18n:
 
       scheme: files
