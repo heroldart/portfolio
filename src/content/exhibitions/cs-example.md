@@ -11,6 +11,10 @@ gallery:
   - image: /uploads/Terrace.jpg
     caption: Druhý obraz
 promote: true
+summary: >-
+  Výstava zkoumá vztah mezi pamětí, identitou a lidskou figurou. Výběr obrazů a
+  studií se zaměřuje na to, jak osobní zkušenosti utvářejí naše vnímání sebe
+  sama i okolního světa.
 ---
 Výstava zkoumá vztah mezi **pamětí, identitou a lidskou figurou**.
 
