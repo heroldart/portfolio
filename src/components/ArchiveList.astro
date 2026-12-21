@@ -176,13 +176,11 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
 
         <div class="archive-page-numbers">
           {Array.from({ length: totalPages }, (_, index) => index + 1).map(number => (
-            <a
-              href={pageUrl(number)}
-              class:list={{ active: number === page }}
-              aria-current={number === page ? 'page' : undefined}
-            >
-              {number}
-            </a>
+            number === page ? (
+              <span class="active" aria-current="page">{number}</span>
+            ) : (
+              <a href={pageUrl(number)}>{number}</a>
+            )
           ))}
         </div>
 
