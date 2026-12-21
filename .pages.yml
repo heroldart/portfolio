@@ -196,6 +196,9 @@ content:
         type: boolean
         default: false
         description: Keep this exhibition on the homepage regardless of its dates.
+      - name: summary
+        label: Short summary
+        type: text
       - name: body
         label: Description
         type: rich-text
@@ -278,6 +281,9 @@ content:
       - name: website
         label: Exhibition or institution website
         type: string
+      - name: summary
+        label: Short summary
+        type: text
       - name: body
         label: Curatorial concept and description
         type: rich-text

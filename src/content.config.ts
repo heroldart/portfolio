@@ -37,6 +37,7 @@ const exhibitions = defineCollection({
     location: z.string().optional(),
     startDate: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
+    summary: z.string().optional(),
     image: z.string().optional(),
     imageCaption: z.string().optional(),
     gallery: z.array(z.object({
@@ -56,6 +57,7 @@ const curatorialProjects = defineCollection({
     location: z.string().optional(),
     startDate: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
+    summary: z.string().optional(),
     image: z.string().optional(),
     imageCaption: z.string().optional(),
     gallery: z.array(z.object({

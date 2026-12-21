@@ -1,5 +1,4 @@
 ---
-import { render } from 'astro:content';
 import { getImageSources } from '../utils/images';
 
 interface Props {
@@ -21,12 +20,7 @@ const showTimeline =
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (path: string) => `${base}/${path.replace(/^\/+/, '')}`;
 
-const renderedEntries = await Promise.all(
-  entries.map(async entry => {
-    const { Content } = await render(entry);
-    return { entry, Content };
-  })
-);
+
 
 const archiveYears = [...new Set(allYears)].sort((a, b) => a - b);
 const pageYears = entries
@@ -134,7 +128,7 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
       class="exhibition-list"
       class:list={{ 'has-timeline': showTimeline && years.length > 0 }}
     >
-      {renderedEntries.map(({ entry, Content }) => {
+      {entries.map(entry => {
         const slug = entry.id.replace(/^(en|cs)-/, '');
         const detailUrl = url(`${lang}/${archiveType}/${slug}/`);
         const image = entry.data.image
@@ -163,9 +157,9 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
                   .filter(Boolean)
                   .join(' · ')}
               </p>
-              <div class="prose">
-                <Content />
-              </div>
+              {entry.data.summary && (
+                <p class="archive-summary">{entry.data.summary}</p>
+              )}
             </div>
           </article>
         );
