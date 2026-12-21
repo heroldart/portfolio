@@ -1192,3 +1192,27 @@ footer a[href*="/privacy/"]:hover {
 .about-copy a:hover {
   color: var(--accent) !important;
 }
+
+
+/* Style email links on the Contact page */
+.contact-copy a,
+.contact-copy a:link,
+.contact-copy a:visited,
+.contact-copy a:active {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 8px;
+}
+
+.contact-copy a {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.contact-copy a:hover {
+  color: var(--accent) !important;
+}
