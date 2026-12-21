@@ -28,25 +28,40 @@ const renderedEntries = await Promise.all(
   })
 );
 
-const years = [...new Set(allYears)].sort((a, b) => a - b);
+const archiveYears = [...new Set(allYears)].sort((a, b) => a - b);
 const pageYears = entries
   .map(entry => entry.data.startDate?.getFullYear())
   .filter((year): year is number => typeof year === 'number');
 
-const oldestYear = years[0] ?? null;
-const newestYear = years[years.length - 1] ?? null;
+const oldestYear = archiveYears[0] ?? null;
+const newestArchiveYear = archiveYears[archiveYears.length - 1] ?? null;
+const currentYear = new Date().getFullYear();
+const timelineEndYear = Math.max(currentYear, newestArchiveYear ?? currentYear);
+
+const years = oldestYear === null
+  ? []
+  : Array.from(
+      { length: timelineEndYear - oldestYear + 1 },
+      (_, index) => oldestYear + index
+    );
+
 const pageOldestYear = pageYears.length ? Math.min(...pageYears) : null;
 const pageNewestYear = pageYears.length ? Math.max(...pageYears) : null;
 
 const yearPosition = (year: number) =>
-  oldestYear === newestYear
+  oldestYear === timelineEndYear
     ? 0
-    : ((year - oldestYear!) / (newestYear! - oldestYear!)) * 100;
+    : ((year - oldestYear!) / (timelineEndYear - oldestYear!)) * 100;
 
 const highlightStart =
   pageOldestYear !== null ? yearPosition(pageOldestYear) : 0;
+
 const highlightEnd =
-  pageNewestYear !== null ? yearPosition(pageNewestYear) : 0;
+  pageNewestYear !== null
+    ? pageNewestYear >= (newestArchiveYear ?? currentYear)
+      ? 100
+      : yearPosition(pageNewestYear)
+    : 0;
 
 const archivePath = `${lang}/${archiveType}`;
 const pageUrl = (number: number) =>
@@ -74,7 +89,7 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
               data-year={year}
               style={`left: ${yearPosition(year)}%`}
             >
-              {year}
+              {year === timelineEndYear ? 'Now' : year}
             </span>
           ))}
         </div>
