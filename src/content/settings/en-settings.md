@@ -61,5 +61,5 @@ artworkNext: NEXT
 artworkClose: Close
 artworkEnlarge: Enlarge artwork
 themesExploreLink: Explore collection
-timelineVisibility: always
+timelineVisibility: multiple-pages
 ---
