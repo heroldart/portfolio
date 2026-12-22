@@ -19,11 +19,11 @@ const { Content } = await render(page);
 const lang = page.data.language;
 ---
 <Base lang={lang} title={page.data.title} description={page.data.description}>
-  <section class="page-intro">
+  <article class="text-page contact-page">
     <p class="eyebrow">{page.data.eyebrow}</p>
     <h1>{page.data.title}</h1>
     <div class="contact-copy">
       <Content />
     </div>
-  </section>
+  </article>
 </Base>

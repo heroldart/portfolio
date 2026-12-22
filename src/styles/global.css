@@ -1675,3 +1675,52 @@ footer a[href*="/privacy/"]:hover {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+
+/* Consistent centered layout for About, Contact and Privacy pages */
+.about-page,
+.contact-page {
+  width: min(760px, 86vw);
+  margin: 0 auto;
+  padding: 75px 0 110px;
+  color: var(--ink);
+}
+
+.about-page .eyebrow,
+.contact-page .eyebrow {
+  margin-bottom: 18px;
+}
+
+.about-page h1,
+.contact-page h1 {
+  margin: 0 0 35px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.about-page .about-copy {
+  max-width: 100% !important;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px !important;
+  line-height: 1.6 !important;
+}
+
+.contact-page .contact-copy {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.contact-page .contact-copy p {
+  margin: 0 0 18px;
+}
+
+@media (max-width: 700px) {
+  .about-page,
+  .contact-page {
+    padding-top: 45px;
+    padding-bottom: 70px;
+  }
+}
