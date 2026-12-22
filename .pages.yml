@@ -67,7 +67,7 @@ content:
         label: Dimensions
         type: string
       - name: image
-        description: "Upload the main artwork image. Use a high-quality photograph or scan, preferably well lit, straight and without unnecessary borders."
+        description: "Upload a high-quality artwork photograph or scan. Name the file descriptively before uploading: use lowercase English words separated by hyphens, for example cafe-terrace-at-night-oil-painting.jpg. Avoid spaces, uppercase letters, underscores and generic camera filenames such as IMG_1234.jpg."
         label: Artwork image
         type: image
         required: true
@@ -131,7 +131,7 @@ content:
         label: Short introduction
         type: text
       - name: image
-        description: "Upload a representative cover image for this thematic collection."
+        description: "Upload a representative cover image. Before uploading, use a descriptive lowercase filename with words separated by hyphens, for example figurative-painting-memory-series.jpg. Avoid spaces, uppercase letters, underscores and generic camera filenames."
         label: Cover image
         type: image
       - name: imageAlt
@@ -201,7 +201,7 @@ content:
         label: End date
         type: date
       - name: image
-        description: "Upload the main exhibition photograph. Choose an image that represents the exhibition clearly."
+        description: "Upload a representative exhibition photograph. Use a descriptive lowercase filename with hyphens, for example memory-and-identity-exhibition.jpg. Avoid spaces, uppercase letters, underscores and generic camera filenames."
         label: Exhibition image
         type: image
       - name: imageAlt
@@ -222,7 +222,7 @@ content:
             summary: '{index}. {caption}'
         fields:
           - name: image
-            description: "Upload the main exhibition photograph. Choose an image that represents the exhibition clearly."
+            description: "Upload a photograph documenting this exhibition or project. Use a descriptive lowercase filename with hyphens, for example exhibition-gallery-installation-view.jpg. Avoid spaces, uppercase letters, underscores and generic camera filenames."
             label: Image
             type: image
             required: true
@@ -300,7 +300,7 @@ content:
         label: End date
         type: date
       - name: image
-        description: "Upload the main photograph representing the curatorial project. Choose a clear installation or exhibition image."
+        description: "Upload a representative photograph of the curatorial project. Use a descriptive lowercase filename with hyphens, for example contemporary-art-group-exhibition.jpg. Avoid spaces, uppercase letters, underscores and generic camera filenames."
         label: Main project image
         type: image
       - name: imageAlt
@@ -321,7 +321,7 @@ content:
             summary: '{index}. {caption}'
         fields:
           - name: image
-            description: "Upload the main photograph representing the curatorial project. Choose a clear installation or exhibition image."
+            description: "Upload a photograph documenting this exhibition or project. Use a descriptive lowercase filename with hyphens, for example exhibition-gallery-installation-view.jpg. Avoid spaces, uppercase letters, underscores and generic camera filenames."
             label: Image
             type: image
             required: true

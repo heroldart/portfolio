@@ -29,6 +29,25 @@ async function processDirectory(directory) {
       continue;
     }
 
+    // SEO filename validation
+    const filename = entry.name;
+    const filenameStem = path.parse(filename).name;
+    const problems = [];
+
+    if (/[A-Z]/.test(filename)) problems.push('uppercase letters');
+    if (/\\s/.test(filename)) problems.push('spaces');
+    if (filename.includes('_')) problems.push('underscores');
+    if (/^(img|dsc|pxl|dscn|image)[-_ ]?\\d+/i.test(filenameStem)) {
+      problems.push('generic camera filename');
+    }
+
+    if (problems.length) {
+      console.warn(
+        `SEO filename warning: ${inputPath} — ${problems.join(', ')}. ` +
+        'Use descriptive lowercase words separated by hyphens.'
+      );
+    }
+
     const metadata = await sharp(inputPath).metadata();
 
     if (!metadata.width) continue;
