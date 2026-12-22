@@ -75,7 +75,7 @@ const { Content } = await render(exhibition);
             src={getImageSources(exhibition.data.image, base).src}
             srcset={getImageSources(exhibition.data.image, base).srcset}
             sizes={getImageSources(exhibition.data.image, base).sizes}
-            alt={exhibition.data.title}
+            alt={exhibition.data.imageAlt || exhibition.data.title}
           />
         </button>
       )}
@@ -119,6 +119,7 @@ const { Content } = await render(exhibition);
     coverCaption={exhibition.data.imageCaption}
     base={base}
     fallbackAlt={exhibition.data.title}
+    coverAlt={exhibition.data.imageAlt}
     closeLabel={settings.artworkClose}
     previousLabel={settings.artworkPrevious}
     nextLabel={settings.artworkNext}

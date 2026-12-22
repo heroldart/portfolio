@@ -41,7 +41,7 @@ themes.sort((a, b) => a.data.order - b.data.order);
             src={getImageSources(theme.data.image, base).src}
             srcset={getImageSources(theme.data.image, base).srcset}
             sizes={getImageSources(theme.data.image, base).sizes}
-            alt={theme.data.title}
+            alt={theme.data.imageAlt || theme.data.title}
             loading="lazy"
           />
         ) : (

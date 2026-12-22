@@ -12,6 +12,7 @@ const works = defineCollection({
     technique: z.string().optional(),
     dimensions: z.string().optional(),
     image: z.string(),
+    imageAlt: z.string().optional(),
     featured: z.boolean().default(false),
   })
 });
@@ -24,6 +25,7 @@ const themes = defineCollection({
     themeKey: z.string(),
     description: z.string().optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
     order: z.number().default(0),
   })
 });
@@ -39,10 +41,12 @@ const exhibitions = defineCollection({
     endDate: z.coerce.date().optional(),
     summary: z.string().optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
     imageCaption: z.string().optional(),
     gallery: z.array(z.object({
       image: z.string(),
-      caption: z.string().optional()
+      caption: z.string().optional(),
+      alt: z.string().optional()
     })).default([]),
     promote: z.boolean().default(false),
   })
@@ -59,10 +63,12 @@ const curatorialProjects = defineCollection({
     endDate: z.coerce.date().optional(),
     summary: z.string().optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
     imageCaption: z.string().optional(),
     gallery: z.array(z.object({
       image: z.string(),
-      caption: z.string().optional()
+      caption: z.string().optional(),
+      alt: z.string().optional()
     })).default([]),
     artists: z.string().optional(),
     website: z.string().optional(),

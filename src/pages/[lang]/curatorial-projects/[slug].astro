@@ -74,7 +74,7 @@ const { Content } = await render(project);
             src={getImageSources(project.data.image, base).src}
             srcset={getImageSources(project.data.image, base).srcset}
             sizes={getImageSources(project.data.image, base).sizes}
-            alt={project.data.title}
+            alt={project.data.imageAlt || project.data.title}
           />
         </button>
       )}
@@ -141,6 +141,7 @@ const { Content } = await render(project);
     coverCaption={project.data.imageCaption}
     base={base}
     fallbackAlt={project.data.title}
+    coverAlt={project.data.imageAlt}
     closeLabel={settings.artworkClose}
     previousLabel={settings.artworkPrevious}
     nextLabel={settings.artworkNext}

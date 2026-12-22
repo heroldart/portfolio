@@ -87,7 +87,7 @@ const categories = [...new Set(
             src={getImageSources(work.data.image, base).src}
             srcset={getImageSources(work.data.image, base).srcset}
             sizes={getImageSources(work.data.image, base).sizes}
-            alt={work.data.title}
+            alt={work.data.imageAlt || work.data.title}
             loading="lazy"
           />
           <div class="art-meta">

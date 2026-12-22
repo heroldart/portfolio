@@ -4,6 +4,7 @@ import { getImageSources } from '../utils/images';
 interface GalleryImage {
   image: string;
   caption?: string;
+  alt?: string;
 }
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
   base: string;
   fallbackAlt: string;
   coverImage?: string;
+  coverAlt?: string;
   closeLabel: string;
   previousLabel: string;
   nextLabel: string;
@@ -22,6 +24,7 @@ const {
   base,
   fallbackAlt,
   coverImage,
+  coverAlt,
   coverCaption,
   closeLabel,
   previousLabel,
@@ -33,7 +36,7 @@ const cover = coverImage
   ? {
       image: getImageSources(coverImage, base).large,
       caption: coverCaption ?? '',
-      alt: fallbackAlt
+      alt: coverAlt || fallbackAlt
     }
   : null;
 
@@ -42,7 +45,7 @@ const galleryItems = [
   ...images.map(item => ({
     image: getImageSources(item.image, base).large,
     caption: item.caption ?? '',
-    alt: item.caption || fallbackAlt
+    alt: item.alt || item.caption || fallbackAlt
   }))
 ];
 
@@ -54,7 +57,7 @@ const thumbnails = images.map((item, index) => {
     srcset: sources.srcset,
     sizes: sources.sizes,
     index: index + (cover ? 1 : 0),
-    alt: item.caption || fallbackAlt
+    alt: item.alt || item.caption || fallbackAlt
   };
 });
 ---

@@ -135,7 +135,7 @@ function formatDateRange(start?: Date, end?: Date) {
               src={getImageSources(work.data.image, base).src}
               srcset={getImageSources(work.data.image, base).srcset}
               sizes={getImageSources(work.data.image, base).sizes}
-              alt={work.data.title}
+              alt={work.data.imageAlt || work.data.title}
             />
             <div class="art-meta">
               <strong>{work.data.title}</strong>
@@ -172,7 +172,7 @@ function formatDateRange(start?: Date, end?: Date) {
                   src={getImageSources(exhibition.data.image, base).src}
                   srcset={getImageSources(exhibition.data.image, base).srcset}
                   sizes={getImageSources(exhibition.data.image, base).sizes}
-                  alt={exhibition.data.title}
+                  alt={exhibition.data.imageAlt || exhibition.data.title}
                   loading="lazy"
                 />
               )}
@@ -238,7 +238,7 @@ function formatDateRange(start?: Date, end?: Date) {
                   src={getImageSources(project.data.image, base).src}
                   srcset={getImageSources(project.data.image, base).srcset}
                   sizes={getImageSources(project.data.image, base).sizes}
-                  alt={project.data.title}
+                  alt={project.data.imageAlt || project.data.title}
                   loading="lazy"
                 />
               )}

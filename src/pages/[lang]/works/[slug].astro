@@ -117,7 +117,7 @@ const lightboxWorks = collectionWorks.map(item => ({
           src={getImageSources(work.data.image, base).src}
           srcset={getImageSources(work.data.image, base).srcset}
           sizes={getImageSources(work.data.image, base).sizes}
-          alt={work.data.title}
+          alt={work.data.imageAlt || work.data.title}
         />
       </button>
     </div>
@@ -235,7 +235,7 @@ const lightboxWorks = collectionWorks.map(item => ({
       <img
         id="detail-lightbox-image"
         src={getImageSources(work.data.image, base).large}
-        alt={work.data.title}
+        alt={work.data.imageAlt || work.data.title}
       />
 
       <div class="lightbox-caption">

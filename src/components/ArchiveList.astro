@@ -184,7 +184,7 @@ const ofLabel = lang === 'cs' ? 'z' : 'of';
                   src={image.src}
                   srcset={image.srcset}
                   sizes={image.sizes}
-                  alt={entry.data.title}
+                  alt={entry.data.imageAlt || entry.data.title}
                   loading="lazy"
                 />
               </a>

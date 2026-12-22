@@ -63,6 +63,9 @@ content:
         label: Artwork image
         type: image
         required: true
+      - name: imageAlt
+        label: Image alt text
+        type: text
       - name: featured
         label: Featured artwork
         type: boolean
@@ -116,6 +119,9 @@ content:
       - name: image
         label: Cover image
         type: image
+      - name: imageAlt
+        label: Image alt text
+        type: text
       - name: order
         label: Display order
         type: number
@@ -173,6 +179,9 @@ content:
       - name: image
         label: Exhibition image
         type: image
+      - name: imageAlt
+        label: Image alt text
+        type: text
       - name: imageCaption
         label: Main image caption
         type: text
@@ -190,6 +199,9 @@ content:
             required: true
           - name: caption
             label: Caption
+            type: text
+          - name: alt
+            label: Image alt text
             type: text
       - name: promote
         label: Promote on homepage
@@ -252,6 +264,9 @@ content:
       - name: image
         label: Main project image
         type: image
+      - name: imageAlt
+        label: Image alt text
+        type: text
       - name: imageCaption
         label: Main image caption
         type: text
@@ -269,6 +284,9 @@ content:
             required: true
           - name: caption
             label: Caption
+            type: text
+          - name: alt
+            label: Image alt text
             type: text
       - name: promote
         label: Promote on homepage
