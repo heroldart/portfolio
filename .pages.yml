@@ -25,10 +25,12 @@ content:
         order: desc
     fields:
       - name: title
+        description: "Enter the artwork title. Use the same title in both language versions unless the title itself is translated."
         label: Artwork title
         type: string
         required: true
       - name: language
+        description: "Choose the language of this record. Create a separate record for English and Czech."
         label: Language
         type: select
         required: true
@@ -39,12 +41,15 @@ content:
             - name: cs
               label: Czech
       - name: year
+        description: "Enter the year the artwork was created. Use four digits, for example 2024."
         label: Year
         type: number
       - name: category
+        description: "Enter a short description of the artwork's subject or visual category, such as Portrait, Landscape or Still life."
         label: Practical subject
         type: string
       - name: themes
+        description: "Select all conceptual themes that relate to this artwork. Use the shared themes already defined in the Themes collection."
         label: Conceptual themes
         type: reference
         options:
@@ -54,23 +59,29 @@ content:
           label: "{primary}"
           search: "title,fields.themeKey"
       - name: technique
+        description: "Enter the artistic medium and technique, for example Oil on canvas or Acrylic on linen."
         label: Technique
         type: string
       - name: dimensions
+        description: "Enter the artwork dimensions consistently, for example 80 × 100 cm. Include the unit."
         label: Dimensions
         type: string
       - name: image
+        description: "Upload the main artwork image. Use a high-quality photograph or scan, preferably well lit, straight and without unnecessary borders."
         label: Artwork image
         type: image
         required: true
       - name: imageAlt
+        description: "Describe what is visibly shown in the image for visitors using screen readers and for search engines. Be specific and natural; do not simply repeat the title. Leave empty only if the image is decorative."
         label: Image alt text
         type: text
       - name: featured
+        description: "Enable this to include the artwork in the featured selection on the homepage. Disable it to keep the artwork only in the main portfolio."
         label: Featured artwork
         type: boolean
         default: false
       - name: body
+        description: "Optional longer description of the artwork. Use paragraphs for readable text. This content appears on the artwork detail page."
         label: Description
         type: rich-text
     i18n:
@@ -95,10 +106,12 @@ content:
         order: asc
     fields:
       - name: title
+        description: "Enter the name of this thematic collection in the selected language."
         label: Theme title
         type: string
         required: true
       - name: language
+        description: "Choose English or Czech. Create one record for each language version."
         label: Language
         type: select
         required: true
@@ -114,19 +127,24 @@ content:
         required: true
         description: Use the same identifier for both language versions, e.g. memory.
       - name: description
+        description: "Write a brief introduction to the theme. This should help visitors understand the subject before exploring the related artworks."
         label: Short introduction
         type: text
       - name: image
+        description: "Upload a representative cover image for this thematic collection."
         label: Cover image
         type: image
       - name: imageAlt
+        description: "Describe the visible content of the cover image. Do not merely repeat the theme title."
         label: Image alt text
         type: text
       - name: order
+        description: "Controls the order in which themes appear. Use 1 for the first theme, 2 for the second, and so on."
         label: Display order
         type: number
         default: 0
       - name: body
+        description: "Optional longer introduction to the thematic collection. Use this for additional context, ideas or curatorial commentary."
         label: Longer introduction
         type: rich-text
     i18n:
@@ -151,10 +169,12 @@ content:
         order: desc
     fields:
       - name: title
+        description: "Enter the official exhibition title in the selected language."
         label: Exhibition title
         type: string
         required: true
       - name: language
+        description: "Choose the language of this record. Create separate English and Czech records for the same exhibition."
         label: Language
         type: select
         required: true
@@ -165,27 +185,35 @@ content:
             - name: cs
               label: Czech
       - name: venue
+        description: "Enter the name of the gallery, museum or other exhibition venue."
         label: Gallery or venue
         type: string
       - name: location
+        description: "Enter the city and country, or another useful location description."
         label: Location
         type: string
       - name: startDate
+        description: "Enter the first day of the exhibition. This date is used for sorting and for the Upcoming or Ongoing status."
         label: Start date
         type: date
       - name: endDate
+        description: "Enter the final day of the exhibition. Leave empty if the exhibition has no specified end date."
         label: End date
         type: date
       - name: image
+        description: "Upload the main exhibition photograph. Choose an image that represents the exhibition clearly."
         label: Exhibition image
         type: image
       - name: imageAlt
+        description: "Describe what is visible in the main exhibition photograph, for example the installation, artworks or gallery interior."
         label: Image alt text
         type: text
       - name: imageCaption
+        description: "Enter a short caption displayed below the main exhibition photograph. Include relevant photo credits if appropriate."
         label: Main image caption
         type: text
       - name: gallery
+        description: "Add additional exhibition photographs. Each entry can contain an image, a visible caption and separate alternative text."
         label: Gallery images
         type: object
         list:
@@ -194,10 +222,12 @@ content:
             summary: '{index}. {caption}'
         fields:
           - name: image
+            description: "Upload the main exhibition photograph. Choose an image that represents the exhibition clearly."
             label: Image
             type: image
             required: true
           - name: caption
+            description: "Enter the caption displayed below this gallery image. You may include the artwork title, location or photo credit."
             label: Caption
             type: text
           - name: alt
@@ -209,9 +239,11 @@ content:
         default: false
         description: Keep this exhibition on the homepage regardless of its dates.
       - name: summary
+        description: "Write a short overview for the exhibition list. Aim for two or three concise sentences. Save the full description for the field below."
         label: Short summary
         type: text
       - name: body
+        description: "Write the full exhibition description. You can use headings, paragraphs, links and lists. This appears on the exhibition detail page."
         label: Description
         type: rich-text
     i18n:
@@ -236,10 +268,12 @@ content:
         order: desc
     fields:
       - name: title
+        description: "Enter the official title of the curatorial project in the selected language."
         label: Project title
         type: string
         required: true
       - name: language
+        description: "Choose the language of this record. Create separate English and Czech records for the same project."
         label: Language
         type: select
         required: true
@@ -250,27 +284,35 @@ content:
             - name: cs
               label: Czech
       - name: venue
+        description: "Enter the name of the gallery, institution or venue associated with the project."
         label: Gallery or venue
         type: string
       - name: location
+        description: "Enter the city and country, or another useful location description."
         label: Location
         type: string
       - name: startDate
+        description: "Enter the opening or start date of the project. This date is used for sorting and status labels."
         label: Start date
         type: date
       - name: endDate
+        description: "Enter the closing or end date. Leave empty if there is no specified end date."
         label: End date
         type: date
       - name: image
+        description: "Upload the main photograph representing the curatorial project. Choose a clear installation or exhibition image."
         label: Main project image
         type: image
       - name: imageAlt
+        description: "Describe what is visible in the main project photograph, such as the exhibition installation, artworks or space."
         label: Image alt text
         type: text
       - name: imageCaption
+        description: "Enter a short caption displayed below the main photograph. Include relevant photo credits if appropriate."
         label: Main image caption
         type: text
       - name: gallery
+        description: "Add additional photographs documenting the project. Each entry can have its own caption and alternative text."
         label: Gallery images
         type: object
         list:
@@ -279,10 +321,12 @@ content:
             summary: '{index}. {caption}'
         fields:
           - name: image
+            description: "Upload the main photograph representing the curatorial project. Choose a clear installation or exhibition image."
             label: Image
             type: image
             required: true
           - name: caption
+            description: "Enter the caption displayed below this gallery image. Include relevant titles, context or photo credits."
             label: Caption
             type: text
           - name: alt
@@ -294,15 +338,19 @@ content:
         default: false
         description: Keep this project on the homepage regardless of its dates.
       - name: artists
+        description: "List the participating artists. Separate multiple names with commas."
         label: Participating artists
         type: string
       - name: website
+        description: "Enter the full external URL of the exhibition, institution or project website, including https://."
         label: Exhibition or institution website
         type: string
       - name: summary
+        description: "Write a concise two- or three-sentence summary for the project list. Keep the detailed curatorial text in the field below."
         label: Short summary
         type: text
       - name: body
+        description: "Write the full curatorial concept and project description. Use paragraphs and headings to make longer texts easy to read."
         label: Curatorial concept and description
         type: rich-text
     i18n:
@@ -332,6 +380,7 @@ content:
     fields:
 
       - name: language
+        description: "Choose which language version of the website these settings control. Maintain one complete settings record per language."
 
         label: Language
 
@@ -352,6 +401,7 @@ content:
               label: Czech
 
       - name: exhibitionsPerPage
+        description: "Set the maximum number of exhibitions shown on each archive page. Use a positive whole number, for example 10."
 
         label: Exhibitions per page
 
@@ -360,6 +410,7 @@ content:
         min: 1
 
       - name: curatorialProjectsPerPage
+        description: "Set the maximum number of curatorial projects shown on each archive page. Use a positive whole number, for example 10."
 
         label: Curatorial projects per page
 
@@ -368,336 +419,392 @@ content:
         min: 1
 
       - name: brandName
+        description: "Enter the artist or portfolio name displayed as the website's brand. Keep it consistent across both languages."
 
         label: Brand name
 
         type: text
 
       - name: brandDescriptor
+        description: "Enter a short phrase describing the artist or practice, used alongside the brand where applicable."
 
         label: Brand descriptor
 
         type: text
 
       - name: seoDescription
+        description: "Write a concise search-engine description of the website in this language. Aim for approximately 150 characters."
 
         label: Seo description
 
         type: text
 
       - name: navWorks
+        description: "Enter the navigation label linking to the artworks portfolio."
 
         label: Nav works
 
         type: text
 
       - name: navExhibitions
+        description: "Enter the navigation label linking to the exhibitions archive."
 
         label: Nav exhibitions
 
         type: text
 
       - name: navCuratorialProjects
+        description: "Enter the navigation label linking to curatorial projects."
 
         label: Nav curatorial projects
 
         type: text
 
       - name: navAbout
+        description: "Enter the navigation label linking to the About page."
 
         label: Nav about
 
         type: text
 
       - name: navContact
+        description: "Enter the navigation label linking to the Contact page."
 
         label: Nav contact
 
         type: text
 
       - name: navPrivacy
+        description: "Enter the navigation label linking to the Privacy page."
 
         label: Nav privacy
 
         type: text
 
       - name: menuOpen
+        description: "Enter the accessible label announced when the mobile navigation menu is closed and can be opened."
 
         label: Menu open
 
         type: text
 
       - name: menuClose
+        description: "Enter the accessible label announced when the mobile navigation menu is open and can be closed."
 
         label: Menu close
 
         type: text
 
       - name: navLabel
+        description: "Enter an accessible name for the main website navigation."
 
         label: Nav label
 
         type: text
 
       - name: languageSwitchLabel
+        description: "Enter the accessible label describing the language switch control."
 
         label: Language switch label
 
         type: text
 
       - name: footerCopyright
+        description: "Enter the copyright statement displayed in the website footer."
 
         label: Footer copyright
 
         type: text
 
       - name: footerAttribution
+        description: "Enter any additional attribution or rights information displayed in the footer."
 
         label: Footer attribution
 
         type: text
 
       - name: homeEyebrow
+        description: "Enter the small introductory label above the main homepage heading."
 
         label: Home eyebrow
 
         type: text
 
       - name: homeTitle
+        description: "Enter the main headline displayed prominently on the homepage."
 
         label: Home title
 
         type: text
 
       - name: homeIntro
+        description: "Write the short introductory text below the homepage headline."
 
         label: Home intro
 
         type: text
 
       - name: homeWorksHeading
+        description: "Enter the heading above the featured artworks section on the homepage."
 
         label: Home works heading
 
         type: text
 
       - name: homeExhibitionsHeading
+        description: "Enter the heading above the exhibitions section on the homepage."
 
         label: Home exhibitions heading
 
         type: text
 
       - name: homeCuratorialHeading
+        description: "Enter the heading above the curatorial projects section on the homepage."
 
         label: Home curatorial heading
 
         type: text
 
       - name: homeWorksLink
+        description: "Enter the link text leading visitors to the complete artworks portfolio."
 
         label: Home works link
 
         type: text
 
       - name: homeExhibitionsLink
+        description: "Enter the link text leading visitors to all exhibitions."
 
         label: Home exhibitions link
 
         type: text
 
       - name: homeCuratorialLink
+        description: "Enter the link text leading visitors to all curatorial projects."
 
         label: Home curatorial link
 
         type: text
 
       - name: worksEyebrow
+        description: "Enter the small introductory label above the artworks portfolio heading."
 
         label: Works eyebrow
 
         type: text
 
       - name: worksDescription
+        description: "Write a short introduction to the artworks portfolio."
 
         label: Works description
 
         type: text
 
       - name: worksEmpty
+        description: "Enter the message shown when no artworks are available."
 
         label: Works empty
 
         type: text
 
       - name: themesEyebrow
+        description: "Enter the small introductory label above the themes section."
 
         label: Themes eyebrow
 
         type: text
 
       - name: themesFilterLabel
+        description: "Enter the accessible label describing the theme filter."
 
         label: Themes filter label
 
         type: text
 
       - name: themesAllLabel
+        description: "Enter the filter option that displays all artworks, regardless of theme."
 
         label: Themes all label
 
         type: text
 
       - name: themesEmpty
+        description: "Enter the message shown when a selected theme has no artworks."
 
         label: Themes empty
 
         type: text
 
       - name: themesBack
+        description: "Enter the link text used to return from a theme detail page."
 
         label: Themes back
 
         type: text
 
       - name: exhibitionsEyebrow
+        description: "Enter the small introductory label above the exhibitions archive heading."
 
         label: Exhibitions eyebrow
 
         type: text
 
       - name: exhibitionsDescription
+        description: "Write a short introduction to the exhibitions archive."
 
         label: Exhibitions description
 
         type: text
 
       - name: exhibitionsEmpty
+        description: "Enter the message shown when there are no exhibitions to display."
 
         label: Exhibitions empty
 
         type: text
 
       - name: exhibitionsViewLabel
+        description: "Enter the text used for a link or action that opens an exhibition detail page."
 
         label: Exhibitions view label
 
         type: text
 
       - name: curatorialEyebrow
+        description: "Enter the small introductory label above the curatorial projects heading."
 
         label: Curatorial eyebrow
 
         type: text
 
       - name: curatorialDescription
+        description: "Write a short introduction to the curatorial projects archive."
 
         label: Curatorial description
 
         type: text
 
       - name: curatorialEmpty
+        description: "Enter the message shown when there are no curatorial projects to display."
 
         label: Curatorial empty
 
         type: text
 
       - name: curatorialArtistsLabel
+        description: "Enter the label shown above the list of participating artists."
 
         label: Curatorial artists label
 
         type: text
 
       - name: curatorialWebsiteLabel
+        description: "Enter the label for the external project or institution website link."
 
         label: Curatorial website label
 
         type: text
 
       - name: curatorialBack
+        description: "Enter the link text used to return to the curatorial projects archive."
 
         label: Curatorial back
 
         type: text
 
       - name: artworkEyebrow
+        description: "Enter the small label shown above an individual artwork's title or year."
 
         label: Artwork eyebrow
 
         type: text
 
       - name: artworkMoreFromCollection
+        description: "Enter the small heading above links to other artworks in the same thematic collection."
 
         label: Artwork more from collection
 
         type: text
 
       - name: artworkNavigationLabel
+        description: "Enter an accessible description of the navigation between artworks."
 
         label: Artwork navigation label
 
         type: text
 
       - name: artworkCategoryLabel
+        description: "Enter the label displayed before an artwork's category or subject."
 
         label: Artwork category label
 
         type: text
 
       - name: artworkTechniqueLabel
+        description: "Enter the label displayed before an artwork's technique or medium."
 
         label: Artwork technique label
 
         type: text
 
       - name: artworkDimensionsLabel
+        description: "Enter the label displayed before an artwork's dimensions."
 
         label: Artwork dimensions label
 
         type: text
 
       - name: artworkThemesLabel
+        description: "Enter the label displayed above the related themes of an artwork."
 
         label: Artwork themes label
 
         type: text
 
       - name: artworkBack
+        description: "Enter the link text used to return to the artworks portfolio."
 
         label: Artwork back
 
         type: text
 
       - name: artworkPrevious
+        description: "Enter the accessible label for the previous artwork control."
 
         label: Artwork previous
 
         type: text
 
       - name: artworkNext
+        description: "Enter the accessible label for the next artwork control."
 
         label: Artwork next
 
         type: text
 
       - name: artworkClose
+        description: "Enter the accessible label for closing the enlarged image viewer."
 
         label: Artwork close
 
         type: text
 
       - name: artworkEnlarge
+        description: "Enter the accessible label for opening an image in the enlarged viewer."
 
         label: Artwork enlarge
 
         type: text
 
       - name: themesExploreLink
+        description: "Enter the link text inviting visitors to explore a thematic collection."
 
         label: Explore collection link
 
         type: text
 
       - name: timelineVisibility
+        description: "Choose when the archive timeline is displayed: always, only when there are multiple pages, or never."
         label: Timeline visibility
         type: select
         default: multiple-pages
@@ -734,6 +841,7 @@ content:
       fields: [page, title, language]
     fields:
       - name: page
+        description: "Choose which website page this record represents: About, Contact or Privacy. Use the same choice for both language versions."
         label: Page
         type: select
         required: true
@@ -746,10 +854,12 @@ content:
             - name: privacy
               label: Privacy
       - name: title
+        description: "Enter the page title displayed to visitors in the selected language."
         label: Page title
         type: string
         required: true
       - name: language
+        description: "Choose English or Czech. Create a separate record for each language version."
         label: Language
         type: select
         required: true
@@ -760,12 +870,15 @@ content:
             - name: cs
               label: Czech
       - name: description
+        description: "Write a concise search-engine description of this page. Aim for approximately 150 characters."
         label: SEO description
         type: text
       - name: eyebrow
+        description: "Enter the small introductory label displayed above the page title."
         label: Small heading above title
         type: string
       - name: body
+        description: "Enter the main page content. Use headings and paragraphs to organize the text. For Contact, include the appropriate contact information; for Privacy, include the relevant privacy information."
         label: Page content
         type: rich-text
     i18n:
