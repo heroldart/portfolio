@@ -1724,3 +1724,59 @@ footer a[href*="/privacy/"]:hover {
     padding-bottom: 70px;
   }
 }
+
+
+/* Consistent centered editorial layout for archive pages */
+
+/* Shared centered width for archive introductions */
+.page-intro {
+  width: min(1200px, 86vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Works: centered thematic collection grid */
+.theme-grid {
+  width: min(1200px, 88vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Exhibitions and curatorial projects: centered archive column */
+.exhibition-list,
+.archive-timeline {
+  width: min(1200px, 88vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Keep archive entries left-aligned inside the centered column */
+.exhibition-row {
+  text-align: left;
+}
+
+/* Keep pagination aligned to the same content width */
+.archive-pagination {
+  width: min(1200px, 88vw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 900px) {
+  .page-intro {
+    width: 90vw;
+  }
+
+  .theme-grid,
+  .exhibition-list,
+  .archive-timeline,
+  .archive-pagination {
+    width: 90vw;
+  }
+}
