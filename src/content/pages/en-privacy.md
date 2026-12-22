@@ -3,7 +3,7 @@ page: privacy
 title: Privacy Policy
 language: en
 description: Privacy information for visitors to the artist's portfolio website.
-eyebrow: INFORMATION
+eyebrow: PRIVACY
 ---
 
 **Last updated:** 20 December 2026

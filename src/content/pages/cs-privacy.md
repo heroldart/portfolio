@@ -3,7 +3,7 @@ page: privacy
 title: Ochrana osobních údajů
 language: cs
 description: Informace o ochraně osobních údajů návštěvníků webového portfolia umělce.
-eyebrow: INFORMACE
+eyebrow: OCHRANA SOUKROMÍ
 ---
 
 **Poslední aktualizace:** 20. prosince 2026

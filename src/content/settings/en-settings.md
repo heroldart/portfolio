@@ -30,28 +30,31 @@ homeCuratorialHeading: Curatorial Projects
 homeWorksLink: View artwork
 homeExhibitionsLink: All exhibitions
 homeCuratorialLink: All curatorial projects
-worksEyebrow: PORTFOLIO
+worksEyebrow: SELECTED WORKS
 worksDescription: Thematic collections and selected works.
 worksEmpty: Thematic collections will appear here soon.
-themesEyebrow: THEMATIC COLLECTION
+themesEyebrow: THEMATIC SERIES
 themesFilterLabel: Filter by subject
 themesAllLabel: All
 themesEmpty: No artworks have been added to this collection yet.
 themesBack: All collections
-exhibitionsEyebrow: ARCHIVE
+exhibitionsEyebrow: EXHIBITIONS
 exhibitionsDescription: Upcoming and past exhibitions
 exhibitionsEmpty: Add exhibitions in Pages CMS.
 exhibitionsViewLabel: View
-curatorialEyebrow: ARCHIVE
+curatorialEyebrow: CURATORIAL PROJECTS
 curatorialDescription: Exhibition projects and curatorial practice.
 curatorialEmpty: Add curatorial projects in Pages CMS.
 curatorialArtistsLabel: PARTICIPATING ARTISTS
 curatorialWebsiteLabel: Project website
 curatorialBack: Curatorial Projects
+artworkEyebrow: ARTWORK
+artworkMoreFromCollection: MORE FROM THIS SERIES
+artworkNavigationLabel: Artwork navigation
 artworkCategoryLabel: Category
 artworkTechniqueLabel: Technique
 artworkDimensionsLabel: Dimensions
-artworkThemesLabel: THEMES
+artworkThemesLabel: RELATED THEMES
 artworkBack: Back to works
 artworkPrevious: PREVIOUS
 artworkNext: NEXT

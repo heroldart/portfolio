@@ -601,6 +601,24 @@ content:
 
         type: text
 
+      - name: artworkEyebrow
+
+        label: Artwork eyebrow
+
+        type: text
+
+      - name: artworkMoreFromCollection
+
+        label: Artwork more from collection
+
+        type: text
+
+      - name: artworkNavigationLabel
+
+        label: Artwork navigation label
+
+        type: text
+
       - name: artworkCategoryLabel
 
         label: Artwork category label

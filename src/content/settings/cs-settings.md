@@ -30,28 +30,31 @@ homeCuratorialHeading: Kurátorské projekty
 homeWorksLink: Zobrazit dílo
 homeExhibitionsLink: Všechny výstavy
 homeCuratorialLink: Všechny kurátorské projekty
-worksEyebrow: PORTFOLIO
+worksEyebrow: VÝBĚR Z TVORBY
 worksDescription: Tematické kolekce obrazů a výběr z tvorby.
 worksEmpty: Tematické kolekce se zde brzy objeví.
-themesEyebrow: TEMATICKÁ KOLEKCE
+themesEyebrow: TEMATICKÉ OKRUHY
 themesFilterLabel: Filtrovat podle tématu
 themesAllLabel: Vše
 themesEmpty: Do této tematické kolekce zatím nebyla přidána žádná díla.
 themesBack: Všechny kolekce
-exhibitionsEyebrow: ARCHIV
+exhibitionsEyebrow: VÝSTAVY
 exhibitionsDescription: Aktuální a minulé výstavy
 exhibitionsEmpty: Přidejte výstavy v Pages CMS.
 exhibitionsViewLabel: Zobrazit
-curatorialEyebrow: ARCHIV
+curatorialEyebrow: KURÁTORSKÉ PROJEKTY
 curatorialDescription: Výstavní projekty a kurátorská činnost.
 curatorialEmpty: Přidejte kurátorské projekty v Pages CMS.
 curatorialArtistsLabel: ZÚČASTNĚNÍ UMĚLCI
 curatorialWebsiteLabel: Webové stránky projektu
 curatorialBack: Kurátorské projekty
+artworkEyebrow: DÍLO
+artworkMoreFromCollection: DALŠÍ DÍLA Z TOHOTO OKRUHU
+artworkNavigationLabel: Navigace mezi díly
 artworkCategoryLabel: Kategorie
 artworkTechniqueLabel: Technika
 artworkDimensionsLabel: Rozměry
-artworkThemesLabel: TÉMATA
+artworkThemesLabel: SOUVISEJÍCÍ TÉMATA
 artworkBack: Zpět na všechna díla
 artworkPrevious: PŘEDCHOZÍ
 artworkNext: DALŠÍ
