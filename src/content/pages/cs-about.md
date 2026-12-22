@@ -5,8 +5,6 @@ language: cs
 description: Informace o autorovi a jeho tvorbě.
 eyebrow: O UMĚLCI
 ---
-# O autorovi
-
 ## Martin Herold
 
 *Výtvarný umělec a malíř*
