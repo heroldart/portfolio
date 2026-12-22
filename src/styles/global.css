@@ -1038,6 +1038,7 @@ footer {
   .site-header nav#main-navigation a {
     display: block;
     padding: 12px 0;
+    font-size: 16px;
     white-space: normal;
     border-bottom: 1px solid var(--line);
   }
