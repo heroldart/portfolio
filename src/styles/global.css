@@ -1780,3 +1780,67 @@ footer a[href*="/privacy/"]:hover {
     width: 90vw;
   }
 }
+
+
+/* Shared page width and horizontal alignment */
+
+.hero,
+.section-block,
+.page-intro,
+.theme-grid,
+.exhibition-list,
+.archive-timeline,
+.archive-pagination {
+  width: min(1200px, 88vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Keep the homepage hero aligned with the content below */
+.hero {
+  padding-top: 10vw;
+  padding-bottom: 9vw;
+}
+
+/* Keep About, Contact and Privacy aligned to the same outer margins */
+.text-page,
+.about-page,
+.contact-page {
+  width: min(1200px, 88vw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Preserve a comfortable reading width for text pages */
+.text-page > *,
+.about-page > *,
+.contact-page > * {
+  max-width: 760px;
+}
+
+/* Preserve the existing larger About text width */
+.about-page .about-copy {
+  max-width: 760px !important;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .section-block,
+  .page-intro,
+  .theme-grid,
+  .exhibition-list,
+  .archive-timeline,
+  .archive-pagination,
+  .text-page,
+  .about-page,
+  .contact-page {
+    width: 90vw;
+  }
+
+  .hero {
+    padding-top: 45px;
+    padding-bottom: 55px;
+  }
+}
