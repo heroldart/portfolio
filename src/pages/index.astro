@@ -1,3 +1,9 @@
 ---
-return Astro.redirect(`${import.meta.env.BASE_URL}/en/`);
 ---
+<script>
+  window.location.replace('/portfolio/en/');
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0;url=/portfolio/en/" />
+  <p><a href="/portfolio/en/">Continue to the website</a></p>
+</noscript>
