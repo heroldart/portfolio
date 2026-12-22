@@ -1844,3 +1844,19 @@ footer a[href*="/privacy/"]:hover {
     padding-bottom: 55px;
   }
 }
+
+
+/* Restore centered reading columns on text pages */
+.text-page,
+.about-page,
+.contact-page {
+  width: min(760px, 86vw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.text-page > *,
+.about-page > *,
+.contact-page > * {
+  max-width: 100%;
+}
