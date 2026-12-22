@@ -402,64 +402,40 @@ content:
 
       - name: exhibitionsPerPage
         description: "Set the maximum number of exhibitions shown on each archive page. Use a positive whole number, for example 10."
-
         label: Exhibitions per page
-
         type: number
-
-        min: 1
-
+        options:
+          min: 1
       - name: curatorialProjectsPerPage
         description: "Set the maximum number of curatorial projects shown on each archive page. Use a positive whole number, for example 10."
-
         label: Curatorial projects per page
-
         type: number
-
-        min: 1
-
+        options:
+          min: 1
       - name: brandName
         description: "Enter the artist or portfolio name displayed as the website's brand. Keep it consistent across both languages."
-
         label: Brand name
-
         type: text
-
       - name: brandDescriptor
         description: "Enter a short phrase describing the artist or practice, used alongside the brand where applicable."
-
         label: Brand descriptor
-
         type: text
-
       - name: seoDescription
         description: "Write a concise search-engine description of the website in this language. Aim for approximately 150 characters."
-
         label: Seo description
-
         type: text
-
       - name: navWorks
         description: "Enter the navigation label linking to the artworks portfolio."
-
         label: Nav works
-
         type: text
-
       - name: navExhibitions
         description: "Enter the navigation label linking to the exhibitions archive."
-
         label: Nav exhibitions
-
         type: text
-
       - name: navCuratorialProjects
         description: "Enter the navigation label linking to curatorial projects."
-
         label: Nav curatorial projects
-
         type: text
-
       - name: navAbout
         description: "Enter the navigation label linking to the About page."
 
