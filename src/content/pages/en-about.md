@@ -5,8 +5,6 @@ language: en
 description: About the artist and their work.
 eyebrow: ABOUT
 ---
-# About
-
 ## Martin Herold
 
 *Artist and painter based in the Czech Republic.*
