@@ -55,6 +55,10 @@ const pageDescription = description ?? settings.seoDescription;
         {settings.brandName}<span>{settings.brandDescriptor}</span>
       </a>
 
+      <a class="language" href={translatedPath} aria-label={`${settings.languageSwitchLabel} ${other.toUpperCase()}`}>
+        {other.toUpperCase()}
+      </a>
+
       <button
         class="menu-toggle"
         type="button"
@@ -77,9 +81,7 @@ const pageDescription = description ?? settings.seoDescription;
         <a href={url('contact/')}>{settings.navContact}</a>
       </nav>
 
-      <a class="language" href={translatedPath} aria-label={`${settings.languageSwitchLabel} ${other.toUpperCase()}`}>
-        {other.toUpperCase()}
-      </a>
+
     </header>
 
     <main><slot /></main>

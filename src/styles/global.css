@@ -1860,3 +1860,42 @@ footer a[href*="/privacy/"]:hover {
 .contact-page > * {
   max-width: 100%;
 }
+
+/* Header control positions */
+@media (min-width: 901px) {
+  .site-header {
+    position: relative;
+  }
+
+  .site-header nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    order: 2;
+  }
+
+  .site-header .language {
+    order: 3;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header .wordmark {
+    order: 1;
+  }
+
+  .site-header .language {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .site-header .menu-toggle {
+    order: 3;
+    margin-left: 12px;
+  }
+
+  .site-header nav {
+    order: 4;
+  }
+}
