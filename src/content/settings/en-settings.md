@@ -2,7 +2,7 @@
 language: en
 exhibitionsPerPage: 1
 curatorialProjectsPerPage: 10
-brandName: ARTIST NAME
+brandName: Martin Herold
 brandDescriptor: PAINTER
 seoDescription: >-
   Artist portfolio featuring figurative paintings, exhibitions and curatorial
