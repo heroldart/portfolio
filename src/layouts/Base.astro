@@ -17,7 +17,7 @@ const path = Astro.url.pathname;
 const other = locale === 'en' ? 'cs' : 'en';
 const translatedPath = otherPath ?? path.replace(`/${locale}/`, `/${other}/`);
 const url = (page: string) => `${base}/${locale}/${page}`;
-const siteUrl = 'https://heroldart.github.io';
+const siteUrl = 'https://martinherold.com';
 const canonicalUrl = `${siteUrl}${path}`;
 const pageTitle = title === settings.brandName
   ? settings.brandName

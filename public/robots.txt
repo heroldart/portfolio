@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heroldart.github.io/portfolio/sitemap-index.xml
+Sitemap: https://martinherold.com/sitemap-index.xml
