@@ -1,6 +1,15 @@
 media:
-  input: public/uploads
-  output: /uploads
+  - name: images
+    label: Images
+    input: public/uploads
+    output: /uploads
+  - name: documents
+    label: Documents
+    input: public/documents
+    output: /documents
+    categories: [document, spreadsheet]
+    rename: safe
+    maxsize: 20MB
 
 i18n:
   default: en
