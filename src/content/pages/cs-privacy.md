@@ -5,12 +5,11 @@ language: cs
 description: Informace o ochraně osobních údajů návštěvníků webového portfolia umělce.
 eyebrow: OCHRANA SOUKROMÍ
 ---
-
 **Poslední aktualizace:** 20. prosince 2026
 
 ## 1. Kdo odpovídá za zpracování osobních údajů?
 
-Správcem osobních údajů je John Doe. Kontaktovat jej můžete na adrese [replace@me.com](mailto:replace@me.com).
+Správcem osobních údajů je Martin Herold. Kontaktovat jej můžete na adrese [m.herold1@gmail.com](mailto:replace@me.com).
 
 ## 2. Osobní údaje při kontaktování e-mailem
 
@@ -32,7 +31,7 @@ Tento web záměrně nepoužívá analytické ani reklamní služby. Poskytovate
 
 Podle GDPR můžete mít právo požadovat přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování a vznést námitku proti zpracování, pokud jsou splněny příslušné podmínky.
 
-Pro uplatnění těchto práv mě můžete kontaktovat na adrese [replace@me.com](mailto:replace@me.com).
+Pro uplatnění těchto práv mě můžete kontaktovat na adrese [m.herold1@gmail.com](mailto:replace@me.com).
 
 Máte také právo podat stížnost u dozorového úřadu pro ochranu osobních údajů. V České republice je jím [Úřad pro ochranu osobních údajů (ÚOOÚ)](https://uoou.gov.cz/).
 
