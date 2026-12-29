@@ -9,6 +9,6 @@ For enquiries, exhibition opportunities and further information:
 
 [mail](mailto:m.herold1@gmail.com)
 
-[instagram](instagram.com/martinherold1)
+[instagram](https://instagram.com/martinherold1)
 
 Replace this email address before publishing.
