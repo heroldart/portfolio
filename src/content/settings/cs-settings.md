@@ -17,7 +17,7 @@ menuOpen: Otevřít menu
 menuClose: Zavřít menu
 navLabel: Hlavní navigace
 languageSwitchLabel: Přepnout jazyk na
-footerCopyright: ARTIST NAME
+footerCopyright: MARTIN HEROLD
 footerAttribution: >-
   Díla dalších umělců a fotografie z výstav zůstávají majetkem svých příslušných
   autorů.
