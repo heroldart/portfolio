@@ -5,12 +5,11 @@ language: en
 description: Privacy information for visitors to the artist's portfolio website.
 eyebrow: PRIVACY
 ---
-
 **Last updated:** 20 December 2026
 
 ## 1. Who is responsible for your personal data?
 
-The data controller is John Doe, who can be contacted at [replace@me.com](mailto:replace@me.com).
+The data controller is Martin Herold, who can be contacted at [m.herold1@gmail.com](mailto:replace@me.com).
 
 ## 2. Personal data when you contact me
 
@@ -32,7 +31,7 @@ This website does not intentionally use analytics or advertising services. The h
 
 Under the GDPR, you may have the right to request access to your personal data, its correction or deletion, restriction of processing, and to object to processing where the relevant conditions apply.
 
-To exercise these rights, contact me at [replace@me.com](mailto:replace@me.com).
+To exercise these rights, contact me at [m.herold1@gmail.com](mailto:replace@me.com).
 
 You also have the right to lodge a complaint with a data protection supervisory authority. In the Czech Republic, this is the [Office for Personal Data Protection (ÚOOÚ)](https://uoou.gov.cz/).
 
