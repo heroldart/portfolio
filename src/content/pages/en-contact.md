@@ -7,7 +7,7 @@ eyebrow: CONTACT
 ---
 For enquiries, exhibition opportunities and further information:
 
-[mail](mailto:hello@example.com)
+[mail](mailto:m.herold1@gmail.com)
 
 [instagram](instagram.com/martinherold1)
 
