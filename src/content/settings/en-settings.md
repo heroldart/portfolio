@@ -17,7 +17,7 @@ menuOpen: Open menu
 menuClose: Close menu
 navLabel: Main navigation
 languageSwitchLabel: Switch language to
-footerCopyright: ARTIST NAME
+footerCopyright: MARTIN HEROLD
 footerAttribution: >-
   Other artists’ works and exhibition photographs remain the property of their
   respective authors.
