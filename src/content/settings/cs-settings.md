@@ -4,9 +4,7 @@ exhibitionsPerPage: 1
 curatorialProjectsPerPage: 10
 brandName: MARTIN HEROLD
 brandDescriptor: MALÍŘ
-seoDescription: >-
-  Portfolio výtvarného umělce — figurativní malba, výstavy a kurátorské
-  projekty.
+seoDescription: Umělecké portfolio — malba, výstavy a kurátorské projekty.
 navWorks: Díla
 navExhibitions: Výstavy
 navCuratorialProjects: Kurátorské projekty
