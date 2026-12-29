@@ -2,7 +2,7 @@
 language: cs
 exhibitionsPerPage: 1
 curatorialProjectsPerPage: 10
-brandName: Martin Herold
+brandName: MARTIN HEROLD
 brandDescriptor: MALÍŘ
 seoDescription: >-
   Portfolio výtvarného umělce — figurativní malba, výstavy a kurátorské
