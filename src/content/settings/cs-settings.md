@@ -20,7 +20,7 @@ footerAttribution: >-
   Díla dalších umělců a fotografie z výstav zůstávají majetkem svých příslušných
   autorů.
 homeEyebrow: PORTFOLIO UMĚLCE
-homeIntro: Výběr figurativních obrazů, studií a výstav.
+homeIntro: Výběr obrazů výstav a kurátorských projektů.
 homeWorksHeading: Výběr z tvorby
 homeExhibitionsHeading: Výstavy
 homeCuratorialHeading: Kurátorské projekty
