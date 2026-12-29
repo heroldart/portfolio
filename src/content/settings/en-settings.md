@@ -3,7 +3,7 @@ language: en
 exhibitionsPerPage: 1
 curatorialProjectsPerPage: 10
 brandName: MARTIN HEROLD
-brandDescriptor: PAINTER
+brandDescriptor: Painter
 seoDescription: Artist portfolio featuring paintings, exhibitions and curatorial projects.
 navWorks: Works
 navExhibitions: Exhibitions
