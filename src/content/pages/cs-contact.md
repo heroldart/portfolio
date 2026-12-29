@@ -5,9 +5,9 @@ language: cs
 description: Kontaktujte autora ohledně dotazů a možností výstavní spolupráce.
 eyebrow: KONTAKT
 ---
-
 Pro dotazy, nabídky výstav a další informace:
 
-[hello@example.com](mailto:hello@example.com)
+[m.herold1@gmail.com](mailto:hello@example.com)
+[instagram.com/martinherold1](instagram.com/martinherold1)
 
 Před zveřejněním nahraďte tuto e-mailovou adresu.
